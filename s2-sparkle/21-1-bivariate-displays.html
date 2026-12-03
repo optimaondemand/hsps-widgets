@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Phyllis">
+<title>Bivariate Displays · Probability and Statistics Honors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Algebra 1 integrated lesson · core look. Same frame as the 9th ELA pilot (Inter labels, Source Serif text, focus + objectives,
+   numbered tabs, teacher card); math keeps its graph-paper ground and Binary Blue ink. Two accents: blue (working), red (marks). */
+:root{
+  --paper:#F7F9F5; --card:#FFFFFF; --ink:#0E1C42; --ink2:#38434F; --muted:#65707C; --line:#DCE3EA; --line2:#C3CED9;
+  --grid:#E2EAF3; --grid2:#C9D8E8;
+  --blue:#1E5AA0; --blue-t:#E8F0FA; --red:#C43D27; --red-t:#FBEBE7;
+  --ok:#2F6B4F; --ok-t:#EAF3EE;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --ui:Inter, "Segoe UI", system-ui, sans-serif;
+  --r:10px; --wrap:1000px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* ---------- header ---------- */
+.hero{padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font:600 12px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.brand img{width:28px;height:28px}
+.hero-g{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding-top:26px}
+@media (max-width:760px){.hero-g{grid-template-columns:1fr;gap:20px}}
+.kicker{font:600 12px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font:700 clamp(34px,5.4vw,50px)/1.06 var(--ui);letter-spacing:-.02em;margin:10px 0 14px;max-width:16ch}
+.focusq{border-left:3px solid var(--red);padding:2px 0 2px 16px}
+.label{font:600 11.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.focusq p{margin:6px 0 0;font:400 20px/1.45 var(--serif);color:var(--ink)}
+.objs{margin:10px 0 0}
+.objs summary{font:600 13px/1.4 var(--ui);color:var(--ink2);cursor:pointer;list-style:none}
+.objs summary::-webkit-details-marker{display:none}
+.objs summary::before{content:"+ ";color:var(--red)}
+.objs[open] summary::before{content:"– "}
+.objs ul{margin:8px 0 0;padding-left:18px;font-size:15.5px;color:var(--ink2)}
+.figcard{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px rgba(14,28,66,.05),0 10px 24px rgba(14,28,66,.06)}
+.figcard svg{display:block;width:100%;height:auto}
+.figcard .cap{font:12.5px/1.4 var(--ui);color:var(--muted);margin-top:8px}
+
+/* ---------- tabs + tools ---------- */
+.tabs{position:sticky;top:0;z-index:30;background:rgba(247,249,245,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);margin-top:26px}
+.tabs .wrap{display:flex;align-items:center;gap:4px}
+.tabs .tl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs .tl::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:14px 12px 12px;font:600 14px/1 var(--ui);color:var(--muted);border-bottom:2px solid transparent;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.tab .n{font:500 12px/1 var(--ui);color:var(--line2);letter-spacing:.06em}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--blue)}
+.tab.on .n{color:var(--blue)}
+.tab.seen .n::after{content:" ✓";color:var(--ok)}
+.tools{display:flex;gap:6px;flex:none;padding-left:8px;border-left:1px solid var(--line)}
+.tool{display:flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:5px 11px 5px 6px;font:600 12.5px/1 var(--ui);color:var(--ink)}
+.tool:hover,.tool.on{border-color:var(--ink)}
+.tool .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 12px/1 var(--ui)}
+.tool img.ic{object-fit:cover;background:none}
+@media (max-width:700px){.tool .tx{display:none}.tool{padding:5px}}
+.tabs .wrap:has(.tab:nth-child(5)) .tool .tx{display:none}
+.tabs .wrap:has(.tab:nth-child(5)) .tool{padding:5px}
+.tabs .wrap:has(.tab:nth-child(5)) .tab{padding-left:10px;padding-right:10px}
+.panel{display:none;padding:30px 0 60px;animation:rise .35s ease}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- sections ---------- */
+.sec{margin:0 0 38px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.sec-h .num{font:600 13px/1 var(--ui);color:var(--red);letter-spacing:.08em}
+.sec-h h2{font:700 26px/1.2 var(--ui);letter-spacing:-.01em;margin:0}
+.sec h3{font:600 17px/1.3 var(--ui);margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card + .card{margin-top:14px}
+@media (max-width:600px){.card{padding:16px}}
+.hint{font:13.5px/1.5 var(--ui);color:var(--muted)}
+.prose{max-width:68ch}
+.prose p{margin:0 0 12px}
+
+/* ---------- math typesetting (HTML, no MathJax) ---------- */
+.m{font-family:var(--serif);white-space:nowrap}
+.m i{font-style:italic}
+.m sup{font-size:.68em;line-height:0}
+.mb{display:block;text-align:center;font:400 24px/1.5 var(--serif);margin:14px 0;white-space:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr > span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.fr > span:last-child{padding:0 3px}
+.hl{background:var(--blue-t);border-radius:3px;padding:0 2px}
+.hl-r{background:var(--red-t);border-radius:3px;padding:0 2px}
+
+/* worked example: steps that open one at a time */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin:0 0 16px}
+.ex-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ex-h .label{color:var(--red)}
+.ex-q{font:400 21px/1.45 var(--serif)}
+.ex ol.steps{list-style:none;counter-reset:s;margin:12px 0 0;padding:0}
+.ex ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 36px;border-top:1px dashed var(--line);display:none}
+.ex ol.steps li.on{display:block;animation:rise .3s ease}
+.ex ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--blue-t);color:var(--blue);font:700 12px/22px var(--ui);text-align:center}
+.ex .more{margin-top:10px}
+.ex.done .more{display:none}
+
+/* video, tucked */
+details.watch{margin:6px 0 30px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+details.watch summary{list-style:none;cursor:pointer;padding:11px 16px;font:600 13.5px/1.3 var(--ui);color:var(--ink2);display:flex;gap:10px;align-items:center}
+details.watch summary::-webkit-details-marker{display:none}
+details.watch summary::before{content:"▶";font-size:10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+details.watch[open] summary::before{content:"▾";font-size:13px}
+details.watch summary span{font-weight:400;color:var(--muted)}
+details.watch video{display:block;width:100%;max-height:520px;background:#000;border-radius:0 0 var(--r) var(--r)}
+
+/* word list (reference) */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:15px/1.5 var(--serif)}
+.word b{display:block;font:600 14.5px/1.3 var(--ui);color:var(--ink);margin-bottom:2px}
+details.gloss{margin:0 0 26px}
+details.gloss > summary{list-style:none;cursor:pointer;font:600 13.5px/1.4 var(--ui);color:var(--ink2);padding:6px 0}
+details.gloss > summary::-webkit-details-marker{display:none}
+details.gloss > summary::before{content:"+ ";color:var(--red)}
+details.gloss[open] > summary::before{content:"– "}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font:600 14px/1 var(--ui)}
+.btn:hover{background:#1F3266}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{padding:7px 13px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line2)}
+
+/* ---------- typed answers (words) ---------- */
+.field{margin:14px 0 20px}
+.field .q{font:600 16px/1.45 var(--serif);margin:0 0 8px}
+textarea.jbox,input.name{width:100%;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:12px 14px;font:16.5px/1.6 var(--serif);color:var(--ink);resize:vertical;min-height:100px}
+input.name{min-height:0;font-family:var(--ui);font-size:15px;max-width:360px}
+textarea.jbox:focus,input.name:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--blue-t)}
+.wc{font:12.5px/1 var(--ui);color:var(--muted);margin-top:6px;text-align:right}
+.wc.met{color:var(--ok)}
+
+/* ---------- choices ---------- */
+.mcq,.mq{margin:0 0 24px}
+.stem{font-weight:600;margin:0 0 10px}
+.stem .qn{display:inline-block;min-width:26px;font:700 13px/1 var(--ui);color:var(--blue)}
+.opts{display:grid;gap:8px}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{text-align:left;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:10px 14px;font:16px/1.45 var(--serif);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.no{background:#F3F4F2;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.opt.yes{border-color:var(--ok);background:var(--ok-t)}
+.mcq.done .opt:not(.yes){opacity:.55;pointer-events:none}
+.fb{font:15px/1.5 var(--serif);margin-top:10px;padding:10px 14px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-t);border-left:3px solid var(--ok)}
+.fb.try{background:#F3F4F2;border-left:3px solid var(--line2)}
+.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ---------- typed math (checked by value, not by spelling) ---------- */
+.mq-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mq-in{flex:1;min-width:200px;max-width:440px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:10px 13px;font:17px/1.3 var(--serif);color:var(--ink)}
+.mq-in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--blue-t)}
+.mq.done .mq-in{border-color:var(--ok);background:var(--ok-t)}
+.mq-prev{font:15px/1.4 var(--serif);color:var(--muted);min-height:1.4em;margin-top:6px}
+.mq-prev .m{color:var(--ink)}
+.mq-keys{font:12.5px/1.4 var(--ui);color:var(--muted);margin:0 0 14px}
+.mq-keys code{font:600 12.5px/1 var(--ui);background:#fff;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;color:var(--ink)}
+
+/* ---------- place (tap a card, tap a bin) ---------- */
+.place .bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;min-height:44px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 13px;font:16px/1.4 var(--serif);text-align:left;max-width:100%;transition:transform .15s,border-color .15s,box-shadow .15s}
+.chip.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-t);transform:translateY(-2px)}
+.chip.placed{pointer-events:none;cursor:default;border-color:transparent;background:transparent;padding:4px 0;font-size:15px}
+.chip.placed::before{content:"✓ ";color:var(--ok)}
+.bins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bin{border:1px dashed var(--line2);border-radius:var(--r);padding:12px 14px;background:#fff;min-height:70px;transition:border-color .15s,background .15s}
+.bin.armed{border-color:var(--ink);background:var(--blue-t);cursor:pointer}
+.bin h4{margin:0 0 4px;font:600 12px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.tally{font:600 13px/1.4 var(--ui);color:var(--muted);margin-top:8px}
+.tally.done{color:var(--ok)}
+
+/* ---------- problem set + PDF ---------- */
+.pset-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin:0 0 22px}
+.score{display:flex;gap:26px;font:600 12.5px/1.3 var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.score b{display:block;font:700 30px/1.05 var(--ui);color:var(--ink);letter-spacing:-.01em;text-transform:none}
+.pdfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px;padding:16px 18px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r)}
+.print-note{display:none;font:13.5px/1.5 var(--ui);color:var(--red)}
+.print-note.show{display:block}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.checks li .bx{flex:none;width:20px;height:20px;border:1.5px solid var(--line2);border-radius:5px;margin-top:3px;display:grid;place-items:center;font:700 13px/1 var(--ui);color:#fff}
+.checks li.on .bx{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- side box (optional work, kept quiet) ---------- */
+.aside{border-left:3px solid var(--blue);background:rgba(255,255,255,.75);padding:12px 16px;border-radius:0 8px 8px 0;font-size:16px;margin:0 0 22px}
+.aside .label{color:var(--blue);display:block;margin-bottom:4px}
+
+/* ---------- drawers: calculator + Ask ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:60;background:#fff;border-left:1px solid var(--line2);box-shadow:-12px 0 30px rgba(14,28,66,.16);display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dr-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+.dr-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.dr-head div{flex:1}
+.dr-head small{display:block;font:600 10.5px/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dr-head b{display:block;font:600 16px/1.3 var(--ui)}
+.dr-x{background:none;border:0;font-size:26px;line-height:1;padding:0 6px;color:var(--ink2)}
+.calc-frame{flex:1;width:100%;border:0;background:#fff}
+.dr-foot{font:12.5px/1.4 var(--ui);color:var(--muted);padding:8px 14px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:10px}
+.dr-foot a{color:var(--blue)}
+.letters{flex:1;overflow:auto;padding:16px 14px;background:var(--paper)}
+.letter{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 13px;margin:0 0 12px;font:15px/1.55 var(--serif)}
+.letter.mine{margin-left:34px;border-color:var(--blue);background:var(--blue-t)}
+.letter.his{margin-right:24px}
+.letter .who{font:600 12px/1.3 var(--ui);color:var(--muted);margin-bottom:3px}
+.letters .empty{font:14px/1.5 var(--ui);color:var(--muted)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{border:1px solid var(--line2);background:#fff;border-radius:999px;font:13px/1.3 var(--ui);padding:5px 11px;text-align:left}
+.quick button:hover{border-color:var(--ink)}
+.compose{padding:12px 14px 14px;border-top:1px solid var(--line2)}
+.compose textarea{width:100%;min-height:64px;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;font:15px/1.5 var(--serif);resize:vertical}
+.compose .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.compose .pg-note{font:11.5px/1.35 var(--ui);color:var(--muted)}
+@media (max-width:760px){.drawer{top:auto;height:84vh;width:100%;border-left:0;border-top:1px solid var(--line2);transform:translateY(105%)}}
+@media print{.tabs,.drawer{display:none!important}}
+
+footer.foot{border-top:1px solid var(--line2);padding:22px 0 40px;font:12.5px/1.5 var(--ui);color:var(--muted);background:rgba(247,249,245,.9)}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- problem-set bands: each question is its own soft band, alternating, so a long set doesn't read as one wall ---------- */
+.pset .mq,.pset .mcq{padding:14px 16px 16px;margin:0 -10px 8px;border-radius:10px}
+.pset :is(.mq,.mcq):nth-child(even of .mq,.mcq){background:#F2F6FB;box-shadow:inset 0 0 0 1px #E3EBF4}
+.pset :is(.mq,.mcq) .fb.try{background:#fff}
+@media (max-width:600px){.pset .mq,.pset .mcq{padding:12px 12px 14px;margin:0 -6px 8px}}
+
+/* ---------- Dr. Usborne mini-lesson card (same card as the 9th ELA teacher) ---------- */
+.vo{background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin:0 0 30px;box-shadow:0 1px 2px rgba(14,28,66,.04),0 10px 26px rgba(14,28,66,.06)}
+.vo-head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.vo-face{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.vo-who{flex:1;min-width:0}
+.vo-name{font:600 15px/1.2 var(--ui);color:var(--ink)}
+.vo-title{font:600 20px/1.25 var(--ui);letter-spacing:-.01em;color:var(--ink);margin-top:2px}
+.vo-note{font:11.5px/1.3 var(--ui);color:var(--muted);margin-top:2px}
+.vo-ctl{display:flex;align-items:center;gap:10px;flex:none}
+.vo-time{font:12.5px/1 var(--ui);color:var(--muted)}
+.vo-stage{position:relative;padding:24px 22px 18px;min-height:220px;background-color:#FBFCFE;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.vo-cap{min-height:3.2em;padding:14px 22px 6px;font:400 19px/1.5 var(--serif);color:var(--ink);max-width:62ch}
+.vo-cap.in{animation:capin .45s ease}
+@keyframes capin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vo:not(.started) .vo-cap::before{content:"Press Play. The picture builds as he talks.";color:var(--muted);font:14px/1.5 var(--ui)}
+.vo-foot{display:flex;align-items:center;gap:14px;padding:6px 22px 16px}
+.vo-bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.vo-fill{height:100%;width:0;background:var(--blue);transition:width .25s linear}
+.vo-dots{display:flex;gap:5px}
+.vo-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--line2);background:#fff;padding:0}
+.vo-dots button.on{background:var(--ink);border-color:var(--ink)}
+.vo-tbtn{border:0;background:none;font:600 12.5px/1 var(--ui);color:var(--muted);padding:4px 0}
+.vo-trans{display:none;padding:0 22px 18px;font:15px/1.6 var(--serif);color:var(--ink2)}
+.vo.show-trans .vo-trans{display:block}
+.vo-trans p{margin:0 0 6px}
+/* step-driven visuals: anything with data-step fades in when he reaches it; .now is the beat he is on */
+.vo-stage [data-step]{opacity:.18;transition:opacity .6s ease,transform .6s ease,color .4s,background .4s,border-color .4s,box-shadow .4s}
+.vo-stage [data-step].on{opacity:1}
+.vo-stage [data-step].now{box-shadow:0 0 0 3px var(--blue-t)}
+.vo-stage svg [data-step].now,.vo-stage .nohalo.now{box-shadow:none}
+.vo.finished .vo-stage [data-step],.vo:not(.started) .vo-stage [data-step].keep{opacity:1}
+.vo.finished .vo-stage [data-step].now{box-shadow:none}
+@media (max-width:600px){ .vo-head{flex-wrap:wrap} .vo-ctl{width:100%;justify-content:space-between} .vo-cap{font-size:17.5px;padding:12px 16px 4px} .vo-stage{padding:18px 12px 14px} .vo-foot{padding:6px 16px 14px} }
+
+/* ---------- desk objects (same as the P&S lessons): a calculator and an "Ask Dr. Usborne" sticky note on the right edge ---------- */
+:root{--hand:'Caveat','Segoe Print',cursive}
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:28px;pointer-events:none}
+.rail > button{pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rail > button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.obj-calc{width:104px;transform:translateX(30px) rotate(-7deg);filter:drop-shadow(-5px 7px 6px rgba(14,28,66,.32))}
+.obj-calc svg{width:100%;height:auto;display:block}
+.obj-calc:hover,.obj-calc:focus-visible,.obj-calc.on{transform:translateX(-12px) rotate(-2deg)}
+.rail > .obj-note{width:132px;min-height:138px;margin-right:-4px;padding:22px 12px 40px;position:relative;text-align:left;color:var(--ink);font-family:var(--hand);
+  background:#D9F2FA linear-gradient(rgba(255,255,255,.4) 0 16px,transparent 16px);box-shadow:-4px 7px 10px rgba(14,28,66,.24);transform:translateX(42px) rotate(4deg)}
+.rail > .obj-note:hover,.rail > .obj-note:focus-visible,.rail > .obj-note.on{transform:translateX(-10px) rotate(1deg)}
+.obj-note::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;background:linear-gradient(315deg,var(--paper) 50%,#B4E1F0 50%);box-shadow:-2px -2px 3px rgba(14,28,66,.1)}
+.obj-note .pin{position:absolute;top:-8px;left:50%;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#F08C78,var(--red) 55%,#8E2716);box-shadow:0 4px 3px rgba(14,28,66,.35)}
+.obj-note .k{display:block;font-size:18px;line-height:1;color:var(--red)}
+.obj-note .h{display:block;font-size:26px;font-weight:700;line-height:.95;margin-top:5px}
+.obj-note .plane{position:absolute;left:12px;bottom:10px;width:42px;height:25px}
+.obj-note .face{position:absolute;right:48px;bottom:9px;width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--blue)}
+@media (max-width:760px){
+  .rail{top:auto;bottom:0;right:8px;transform:none;gap:10px;flex-direction:row;align-items:flex-end}
+  .obj-calc{width:44px;transform:translateY(26px) rotate(-6deg)}
+  .obj-calc:hover,.obj-calc:focus-visible,.obj-calc.on{width:44px;transform:translateY(-6px) rotate(-3deg)}
+  .rail > .obj-note{width:70px;min-height:62px;margin:0;padding:12px 6px 8px;transform:translateY(24px) rotate(4deg)}
+  .rail > .obj-note:hover,.rail > .obj-note:focus-visible,.rail > .obj-note.on{transform:translateY(-6px) rotate(2deg)}
+  body{padding-bottom:48px}
+  .obj-note .k,.obj-note .plane,.obj-note .face{display:none}
+  .obj-note .h{font-size:17px}
+}
+@media print{.rail{display:none!important}}
+
+/* ---------- whole-lesson read-aloud (#optima-read-aloud): one slim bar under the lesson title (port of the ELA kit E bar, 2026-12-03) ---------- */
+.ra-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:10px 0 14px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#optima-read-aloud{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;flex:1 1 auto;min-width:0}
+.ra-k{font:600 11.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.ra-b{display:inline-flex;align-items:center;gap:7px;min-height:34px;border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:999px;padding:7px 15px;font:600 13.5px/1 var(--ui);cursor:pointer;transition:border-color .15s,background .15s}
+.ra-b:hover:not(:disabled){border-color:var(--ink)}
+.ra-b:disabled{opacity:.45;cursor:default}
+.ra-b .ra-i{font-size:11px;line-height:1}
+#ora-play{background:var(--blue);border-color:var(--blue);color:#fff;min-width:104px;justify-content:center}
+#ora-play:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+.ra-speed{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--ui);color:var(--muted)}
+#ora-rate{font:500 13.5px/1.2 var(--ui);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;background:#fff;min-height:34px}
+#ora-status{font:13px/1.3 var(--ui);color:var(--ink2)}
+#ora-status:empty{display:none}
+/* the sentence being read */
+.ra-now{background-color:var(--blue-t)!important;box-shadow:-6px 0 0 var(--blue-t),inset 3px 0 0 var(--blue)!important;border-radius:2px;transition:background-color .2s}
+.tab.ra-now{box-shadow:inset 0 -2px 0 var(--blue)!important}
+/* closed tabs lay out for one synchronous moment while the reading list is made (never painted) */
+.ra-measure .panel{display:block!important}
+@media (max-width:560px){.ra-top{gap:8px 10px}.ra-k{flex-basis:100%;margin:0}.ra-b{padding:7px 13px}#ora-play{min-width:96px}}
+@media (prefers-reduced-motion:reduce){.ra-now{transition:none}}
+@media print{.ra-top{display:none!important}.ra-now{background:none!important;box-shadow:none!important}}
+
+</style>
+<style>
+.g1{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;align-items:start}
+.p1 table.dt{margin:0;background:#fff;font-size:14px}
+.p1 table.dt th{padding:4px 5px}.p1 table.dt td{padding:3px 6px}
+@media (max-width:600px){.g1{grid-template-columns:1fr}}
+.scroll{overflow-x:auto;margin:6px 0}
+table.dt.sm{min-width:100%;font-size:15px;margin:6px 0}
+table.dt.sm th,table.dt.sm td{padding:4px 7px}
+svg .pt{fill:var(--blue);stroke:#fff;stroke-width:1.2}
+svg .fit{stroke:var(--red);stroke-width:2}
+svg .rs{stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2}
+svg .cn{stroke:var(--blue);stroke-width:2.2;fill:none}
+svg .an{font:700 11.5px/1 var(--ui);fill:var(--red)}
+ul.four{padding-left:20px;margin:6px 0 12px}ul.four li{margin:0 0 6px}
+.third{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0;font:600 14px/1.3 var(--ui)}
+.third .tn{background:var(--blue-t);border:1px solid var(--blue);border-radius:8px;padding:8px 14px;color:var(--ink);text-align:center}
+.third .tc{background:var(--red-t);border-color:var(--red)}
+.third .ta{display:flex;gap:60px;color:var(--red)}
+.third .ta span::before{content:"93 ";font-size:18px}
+.third .tr2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.third .tm{color:var(--muted);font-weight:600;font-size:12px}
+</style>
+<style>
+/* icons + hero figure */
+.ic{width:64px;height:44px;display:block;flex:none}
+.hf6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;padding:4px 0 2px}
+.hf6 div,.six div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hf6 span,.six span{font:600 11.5px/1.25 var(--ui);color:var(--ink2)}
+@media (max-width:420px){.hf6{gap:10px 4px}.hf6 span{font-size:10.5px}}
+
+/* svg text and marks */
+svg .tk{font:600 11.5px/1 var(--ui);fill:var(--muted)}
+svg .at{font:600 11.5px/1 var(--ui);fill:var(--muted)}
+.figbox svg{max-width:560px;margin:0 auto}
+.vo-stage svg{max-width:620px;margin:0 auto}
+svg .bv{font:700 10.5px/1 var(--ui);fill:var(--ink)}
+svg .rn{font:700 12px/1 var(--ui);fill:var(--ink)}
+svg .nm{font:600 11px/1 var(--ui);fill:var(--ink2)}
+svg .bt{font:700 11px/1 var(--ui);fill:var(--red)}
+svg .gl{stroke:var(--line);stroke-width:1}
+svg .ax{stroke:var(--ink);stroke-width:1.5}
+svg .bar{fill:var(--blue);stroke:#fff;stroke-width:1;transition:fill .4s}
+svg .bar.hl{fill:var(--red)}
+svg .wh{stroke:var(--ink);stroke-width:1.6}
+svg .bx{fill:var(--blue-t);stroke:var(--ink);stroke-width:1.8}
+svg .med{stroke:var(--red);stroke-width:3.2}
+svg .vl{stroke:var(--red);stroke-width:1.4;stroke-dasharray:4 3}
+svg .br{stroke:var(--red);stroke-width:1.6}
+svg .wd{fill:var(--blue);stroke:#fff;stroke-width:.8}
+svg .ww{fill:var(--red);stroke:#fff;stroke-width:.8}
+svg .wo{fill:var(--line2);stroke:#fff;stroke-width:.8}
+svg{display:block;width:100%;height:auto}
+.vo-stage svg g[data-step]{transition:opacity .6s}
+
+.figbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0}
+.fcap{font:600 12.5px/1.4 var(--ui);color:var(--ink2);margin:0 0 6px}
+.fcap2{font:12.5px/1.45 var(--ui);color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 12.5px/1.3 var(--ui);color:var(--ink2);margin-top:6px}
+.legend .lg{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg.lb{background:var(--blue)}.lg.lr{background:var(--red)}.lg.lg2{background:var(--line2)}
+
+/* data tables, code, raw list */
+table.dt{border-collapse:collapse;width:100%;margin:10px 0;font:400 16px/1.35 var(--serif)}
+table.dt th{font:600 11px/1.25 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:5px 8px;border-bottom:1.5px solid var(--ink)}
+table.dt td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.dt .n{text-align:right;white-space:nowrap}
+table.dt.xl{max-width:300px;font-size:14.5px}
+table.dt.xl th{text-align:center;text-transform:none;letter-spacing:0;background:var(--blue-t);border:1px solid var(--line2)}
+table.dt.xl td{border:1px solid var(--line2)}
+code{font:600 .88em var(--ui);background:var(--blue-t);color:var(--blue);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.rawbox{font:400 15px/1.7 var(--ui);color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:6px 0 10px}
+.q3l{margin:0;padding-left:22px}
+.q3l li{margin:0 0 10px}
+.steps2{margin:6px 0 14px;padding-left:22px}
+.steps2 li{margin:0 0 6px}
+
+/* six-display cards */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.dh{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.dh h3{margin:0;font:700 17px/1.2 var(--ui)}
+.dcard dl{margin:0;display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font:15px/1.4 var(--serif)}
+.dcard dt{font:600 11px/1.6 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.dcard dt:last-of-type{color:var(--red)}
+.dcard dd{margin:0}
+
+/* card 1: three questions */
+.p1 .six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 8px}
+.slab{font:600 13.5px/1.45 var(--ui);color:var(--ink2);text-align:center;margin:8px 0}
+.slab b{color:var(--blue)}
+.qrow{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin:8px 0}
+.qh{font:700 14px/1.3 var(--ui);color:var(--ink);margin:0 0 6px}
+.qnum{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/1 var(--ui);margin-right:8px}
+.qb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qb.q5{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.qc{background:var(--blue-t);border-radius:8px;padding:6px 9px;font:13px/1.35 var(--ui)}
+.qc b{display:block;color:var(--blue);font-weight:700}
+.qc span{color:var(--ink2)}
+@media (max-width:600px){.p1 .six{grid-template-columns:repeat(3,1fr)} .qb{grid-template-columns:1fr}}
+
+/* card 2 and 3 */
+.cap2{font:600 11px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.p2 .hbwrap{margin-top:6px}
+.hbs .h10{display:none}
+.hbs[data-w="10"] .h5{display:none}
+.hbs[data-w="10"] .h10{display:block}
+</style>
+<style>
+/*ws-css*/
+.ex-try{margin:12px 0 6px;padding:12px 16px 14px;border-radius:12px;background:var(--cyan-t,var(--blue-t))}
+.ex-try>.label{display:block;margin-bottom:6px;color:var(--cyan-d,var(--blue))}
+.ex-try .mq,.ex-try .mcq,.ex-try .wsq{margin:0 0 14px}
+.ex-try>:last-child{margin-bottom:0}
+.ex-try .stem{font-weight:600;margin:0 0 10px}
+.ex-try textarea.jbox{min-height:84px;background:#fff}
+.ex-try .mq-in{background:#fff}
+.ex-try .fb.try{background:#fff}
+.ex-try .wsq .wsl{font:600 14px/1.4 var(--ui);color:var(--ink2);margin:0 0 6px}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="obj-calc" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="12" fill="#0E1C42"/><rect x="4" y="4" width="92" height="142" rx="10" fill="none" stroke="#2A3B6B" stroke-width="2"/><text x="10" y="15" font-family="IBM Plex Mono, Consolas, monospace" font-size="7" font-weight="600" fill="#fff" letter-spacing="1.5">OPTIMA</text><text x="90" y="15" text-anchor="end" font-family="IBM Plex Mono, Consolas, monospace" font-size="6" fill="#55C8E8">fx·A1</text><rect x="9" y="20" width="82" height="30" rx="3" fill="#CDEEF7" stroke="#55C8E8" stroke-width="1.5"/><text x="13" y="29" font-family="IBM Plex Mono, Consolas, monospace" font-size="6.5" fill="#3B5C86">x²+2x</text><text x="86" y="45" text-anchor="end" font-family="IBM Plex Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#0E1C42">15</text><rect x="9" y="58" width="19" height="12" rx="2.5" fill="#33467A"/><rect x="9" y="68" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="18.5" y="66.2" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="6.5" font-weight="600" fill="#fff">sin</text><rect x="30" y="58" width="19" height="12" rx="2.5" fill="#33467A"/><rect x="30" y="68" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="39.5" y="66.2" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="6.5" font-weight="600" fill="#fff">cos</text><rect x="51" y="58" width="19" height="12" rx="2.5" fill="#33467A"/><rect x="51" y="68" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="60.5" y="66.2" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="6.5" font-weight="600" fill="#fff">x²</text><rect x="72" y="58" width="19" height="12" rx="2.5" fill="#33467A"/><rect x="72" y="68" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="81.5" y="66.2" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="6.5" font-weight="600" fill="#fff">√</text><rect x="9" y="74" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="9" y="84" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="18.5" y="82.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">7</text><rect x="30" y="74" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="30" y="84" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="39.5" y="82.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">8</text><rect x="51" y="74" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="51" y="84" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="60.5" y="82.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">9</text><rect x="72" y="74" width="19" height="12" rx="2.5" fill="#55C8E8"/><rect x="72" y="84" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="81.5" y="82.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">÷</text><rect x="9" y="90" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="9" y="100" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="18.5" y="98.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">4</text><rect x="30" y="90" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="30" y="100" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="39.5" y="98.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">5</text><rect x="51" y="90" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="51" y="100" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="60.5" y="98.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">6</text><rect x="72" y="90" width="19" height="12" rx="2.5" fill="#55C8E8"/><rect x="72" y="100" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="81.5" y="98.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">×</text><rect x="9" y="106" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="9" y="116" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="18.5" y="114.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">1</text><rect x="30" y="106" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="30" y="116" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="39.5" y="114.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">2</text><rect x="51" y="106" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="51" y="116" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="60.5" y="114.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">3</text><rect x="72" y="106" width="19" height="12" rx="2.5" fill="#55C8E8"/><rect x="72" y="116" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="81.5" y="114.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">−</text><rect x="9" y="122" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="9" y="132" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="18.5" y="130.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">0</text><rect x="30" y="122" width="19" height="12" rx="2.5" fill="#EEF2F8"/><rect x="30" y="132" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="39.5" y="130.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">.</text><rect x="51" y="122" width="19" height="12" rx="2.5" fill="#C43D27"/><rect x="51" y="132" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="60.5" y="130.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#fff">=</text><rect x="72" y="122" width="19" height="12" rx="2.5" fill="#55C8E8"/><rect x="72" y="132" width="19" height="2" rx="1" fill="#000" opacity=".18"/><text x="81.5" y="130.6" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#0E1C42">+</text><text x="50" y="144" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="5" letter-spacing="1" fill="#8FA3C7">SCIENTIFIC</text></symbol>
+</svg>
+
+<header class="hero"><div class="wrap">
+  <div class="brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="">Optima Academy Online</div>
+  <div class="hero-g">
+    <div>
+      <div class="kicker">Probability &amp; Statistics Honors &middot; Data and Data Displays</div>
+      <h1>Bivariate Displays</h1>
+<div class="ra-top" data-ra-skip>
+<div id="optima-read-aloud" role="group" aria-label="Read aloud">
+  <span class="ra-k" aria-hidden="true">Read aloud</span>
+  <button id="ora-play" class="ra-b" type="button" aria-label="Listen to this lesson"><span class="ra-i" aria-hidden="true">&#9654;&#xFE0E;</span><span class="ra-l">Listen</span></button>
+  <button id="ora-stop" class="ra-b" type="button" aria-label="Stop reading" disabled><span class="ra-i" aria-hidden="true">&#9632;&#xFE0E;</span><span>Stop</span></button>
+  <label class="ra-speed">Speed <select id="ora-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></label>
+  <span id="ora-status" role="status" aria-live="polite"></span>
+</div>
+</div>
+
+      <div class="focusq"><div class="label">Focus</div><p>Two numbers for every individual call for two new pictures. What can the pair tell you, and what can it never tell you on its own?</p></div>
+      <details class="objs"><summary>Objectives</summary><ul>
+        <li>Identify the explanatory and response variables in a question about two numerical variables.</li>
+        <li>Draw a scatter plot and describe it by direction, form, strength, and unusual points.</li>
+        <li>Draw a line graph for a quantity measured over time and describe how it changes.</li>
+        <li>Explain, in a sentence, why an association in data does not by itself show causation.</li>
+      </ul></details>
+    </div>
+    <figure class="figcard" style="margin:0">
+      <div id="l211-hero"></div>
+      <div class="cap">Hours studied and quiz score for ten students (constructed data).</div>
+    </figure>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="wrap"><div class="tl" role="tablist">
+  <button class="tab" data-tab="two" role="tab"><span class="n">01</span>Two Variables</button>
+  <button class="tab" data-tab="scat" role="tab"><span class="n">02</span>Scatter Plots</button>
+  <button class="tab" data-tab="cause" role="tab"><span class="n">03</span>Not Causation</button>
+  <button class="tab" data-tab="line" role="tab"><span class="n">04</span>Line Graphs</button>
+  <button class="tab" data-tab="pick" role="tab"><span class="n">05</span>Which Display</button>
+  <button class="tab" data-tab="set" role="tab"><span class="n">06</span>Problem Set</button>
+</div></div></nav>
+
+<main class="wrap">
+
+<!-- ═════════ 01 TWO VARIABLES ═════════ -->
+<section class="panel" id="tab-two" role="tabpanel">
+  <div class="vo" data-clip="l211_two">
+    <div class="vo-head">
+      <img class="vo-face" alt="">
+      <div class="vo-who"><div class="vo-name"></div><div class="vo-title">Two Numbers, Two Axes</div><div class="vo-note">An AI-generated character and voice.</div></div>
+      <div class="vo-ctl"><span class="vo-time"></span><button class="btn small vo-play" type="button">&#9654; Play</button></div>
+    </div>
+    <div class="vo-stage">
+      <div class="p1" aria-label="A table of hours studied and quiz score for ten students becomes ten points on a scatter plot, with hours across and score up">
+        <div class="g1">
+          <table class="dt tt" data-step="1">
+            <thead><tr><th>Student</th><th class="n">Hours</th><th class="n">Score</th></tr></thead>
+            <tbody id="l211-tt"></tbody>
+          </table>
+          <div id="l211-c1"></div>
+        </div>
+        <div class="slab" data-step="2"><b>Explanatory</b>: hours, across. <b>Response</b>: score, up.</div>
+      </div>
+    </div>
+    <div class="vo-cap" aria-live="polite"></div>
+    <div class="vo-foot"><div class="vo-bar"><div class="vo-fill"></div></div><div class="vo-dots"></div><button class="vo-tbtn" type="button" aria-expanded="false">Transcript</button></div>
+    <div class="vo-trans"></div>
+    <script type="application/json" class="vo-script">{"steps":[
+      "Until now every display described one variable. Some of the best questions involve two numbers for every individual, like hours studied and quiz score.",
+      "That is bivariate data. Student one studied one hour and scored fifty-two. Student two, one hour and sixty. Each student is one row.",
+      "If we suspect one variable helps explain the other, call it the explanatory variable. The other is the response. Hours explain; score responds.",
+      "Explanatory goes on the horizontal axis, response on the vertical axis. Always, so readers know which way to look.",
+      "Each student becomes one point: across by hours, up by score. Student one lands at one hour, fifty-two.",
+      "Ten students, ten points. Calling hours explanatory is about how we ask the question. It does not claim that hours cause the score."
+    ]}</script>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">A</span><h2>When Each Individual Has Two Numbers</h2></div>
+    <div class="card">
+      <div class="prose"><p>Until now every display has described one variable at a time. But some of the best questions in statistics involve two: Do students who study more score higher? Does a drink cool at a steady rate? Is a higher price tied to fewer sales? These questions need <b>bivariate data</b>, two variables recorded for each individual, and two new displays: the <b>scatter plot</b> and the <b>line graph</b>.</p>
+      <p>With one variable we ask what is typical and what is spread out. With two we ask <b>how are they related?</b></p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">B</span><h2>Explanatory and Response Variables</h2></div>
+    <div class="card">
+      <div class="prose"><p>When we suspect that one variable helps explain another, we call the first the <b>explanatory variable</b> and the second the <b>response variable</b>. In &ldquo;Do students who study more score higher?&rdquo;, hours studied is the explanatory variable and the quiz score is the response.</p>
+      <p>The explanatory variable goes on the <b>horizontal axis</b> and the response on the <b>vertical axis</b>, always, so that readers know which way to look.</p>
+      <p>A word of care: calling a variable explanatory is a statement about how we are asking the question. It does not claim that it causes the response. We return to that gap below.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">C</span><h2>Try It</h2></div>
+    <div class="card">
+      <div class="mcq" data-qid="l211-a1"><p class="stem"><span class="qn">1</span>Is a higher price tied to fewer sales? Which variable is the explanatory variable?</p><div class="opts">
+        <button class="opt" data-fb="The number sold is the response: it is what we expect to change with the price.">The number sold</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The price is the variable we suspect helps explain the sales, so it goes on the horizontal axis.">The price</button>
+        <button class="opt" data-fb="Both variables are numerical, and one of them is the explanatory variable.">Neither one</button>
+        <button class="opt" data-fb="The variable with larger numbers is not automatically explanatory. It depends on the question.">Whichever has larger numbers</button></div></div>
+      <div class="mcq" data-qid="l211-a2"><p class="stem"><span class="qn">2</span>Eight summer days: the temperature in &deg;F and the cups of lemonade sold. Which is the response variable?</p><div class="opts">
+        <button class="opt" data-ok="1" data-fb="Yes. The cups sold are what we expect to respond to the temperature, so they go on the vertical axis.">Cups of lemonade sold</button>
+        <button class="opt" data-fb="Temperature is the explanatory variable, on the horizontal axis.">The temperature</button>
+        <button class="opt" data-fb="The days are the individuals, not a variable that responds.">The day</button>
+        <button class="opt" data-fb="Each day has both numbers, and one of them is the response.">There is no response variable</button></div></div>
+      <div class="mcq" data-qid="l211-a3"><p class="stem"><span class="qn">3</span>A graph has the explanatory variable on the vertical axis. What is the problem?</p><div class="opts">
+        <button class="opt" data-fb="Scatter plots may use any numbers. The problem is which way to look.">Scatter plots cannot use two numerical variables</button>
+        <button class="opt" data-fb="The axes may not both start at zero, but that is a different matter.">Both axes must start at zero</button>
+        <button class="opt" data-fb="The points would still be drawn. The convention is about how readers look.">The points would not be drawn</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Explanatory goes horizontal, response vertical, always, so readers know which way to look.">It breaks the convention readers rely on</button></div></div>
+    </div>
+  </div>
+
+  <details class="gloss"><summary>All the words in this lesson</summary>
+    <div class="words">
+      <div class="word"><b>Bivariate data</b>Two variables recorded for each individual.</div>
+      <div class="word"><b>Explanatory variable</b>The variable we suspect helps explain the other. It goes on the horizontal axis.</div>
+      <div class="word"><b>Response variable</b>The variable we expect to respond. It goes on the vertical axis.</div>
+      <div class="word"><b>Scatter plot</b>One point for each individual: its position across is the explanatory value, its height up is the response.</div>
+      <div class="word"><b>Direction</b>Points that rise from left to right show a positive association. Points that fall show a negative association.</div>
+      <div class="word"><b>Form</b>The shape the points follow: a straight line, a curve, or no shape.</div>
+      <div class="word"><b>Strength</b>How tightly the points cling to that form: closely (strong) or loosely (weak).</div>
+      <div class="word"><b>Outlier</b>A point far from the pattern of the others.</div>
+      <div class="word"><b>Association</b>A pattern showing that two variables are related. It does not by itself show that one causes the other.</div>
+      <div class="word"><b>Line graph</b>Points for a quantity measured over time, connected in time order to show change.</div>
+    </div>
+  </details>
+
+  <div class="next"><span></span><button class="btn" data-go="scat" type="button">Next: Scatter Plots &rarr;</button></div>
+</section>
+
+<!-- ═════════ 02 SCATTER PLOTS ═════════ -->
+<section class="panel" id="tab-scat" role="tabpanel">
+  <div class="vo" data-clip="l211_four">
+    <div class="vo-head">
+      <img class="vo-face" alt="">
+      <div class="vo-who"><div class="vo-name"></div><div class="vo-title">Four Words for a Scatter Plot</div><div class="vo-note">An AI-generated character and voice.</div></div>
+      <div class="vo-ctl"><span class="vo-time"></span><button class="btn small vo-play" type="button">&#9654; Play</button></div>
+    </div>
+    <div class="vo-stage">
+      <div class="p2" aria-label="The hours and score scatter plot, with an arrow for direction, a straight line for form, short gaps for strength, and a note about unusual points">
+        <div id="l211-c2"></div>
+        <div class="slab" data-step="5"><b>Positive</b>, roughly linear, fairly strong, no obvious outliers.</div>
+      </div>
+    </div>
+    <div class="vo-cap" aria-live="polite"></div>
+    <div class="vo-foot"><div class="vo-bar"><div class="vo-fill"></div></div><div class="vo-dots"></div><button class="vo-tbtn" type="button" aria-expanded="false">Transcript</button></div>
+    <div class="vo-trans"></div>
+    <script type="application/json" class="vo-script">{"steps":[
+      "To describe a scatter plot, use four words in this order: direction, form, strength, and unusual points. Here are ten students again.",
+      "Direction. The points rise from left to right, so the association is positive. If they fell, it would be negative.",
+      "Form. The points follow a roughly straight line. Other plots follow a curve, or no shape at all.",
+      "Strength. How tightly do the points cling to the form? Here they stay close to the line, so the association is fairly strong.",
+      "Unusual points. Is any point far from the pattern? Here none is, so there are no obvious outliers, and no clusters.",
+      "Put it together: positive, roughly linear, fairly strong, no obvious outliers. That is the full description of these ten students."
+    ]}</script>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">D</span><h2>The Scatter Plot</h2></div>
+    <div class="card">
+      <div class="prose"><p>A scatter plot draws one point for each individual: its position across is the explanatory value, its height up is the response. Here is a small, made-up data set, hours studied and quiz score (out of 100) for ten students (constructed data):</p></div>
+      <div class="scroll"><table class="dt sm">
+        <thead><tr><th>Student</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">9</th><th class="n">10</th></tr></thead>
+        <tbody><tr><td>Hours studied</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2.5</td><td class="n">3</td><td class="n">3.5</td><td class="n">4</td><td class="n">4.5</td><td class="n">5</td><td class="n">6</td></tr>
+        <tr><td>Quiz score</td><td class="n">52</td><td class="n">60</td><td class="n">58</td><td class="n">66</td><td class="n">70</td><td class="n">68</td><td class="n">76</td><td class="n">80</td><td class="n">79</td><td class="n">88</td></tr></tbody></table></div>
+      <div class="prose"><p>Each column is one student: student 1 studied 1 hour and scored 52.</p>
+      <p><b>How to describe a scatter plot.</b> Use four words, in this order:</p>
+      <ul class="four"><li><b>Direction.</b> Do the points rise from left to right (<b>positive association</b>), fall (<b>negative association</b>), or show no clear tilt?</li>
+      <li><b>Form.</b> Do they follow a straight line, a curve, or no shape?</li>
+      <li><b>Strength.</b> How tightly do they cling to that form: closely (strong), loosely (weak)?</li>
+      <li><b>Unusual points.</b> Is any point far from the pattern (an <b>outlier</b>), or are there clusters?</li></ul>
+      <p>Here: the points rise from left to right, they follow a roughly straight line, and they cling to it fairly closely. That is a positive, roughly linear, fairly strong association, with no obvious outliers.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">E</span><h2>Two More Patterns</h2></div>
+    <div class="card">
+      <div class="figbox"><div class="fcap">Price and number sold (constructed data)</div><div id="l211-pr"></div></div>
+      <div class="prose"><p>As the price rises, the number sold falls steadily: negative, roughly linear, strong.</p></div>
+      <div class="figbox"><div class="fcap">Two unrelated quantities (constructed data)</div><div id="l211-un"></div></div>
+      <div class="prose"><p>The points scatter without a tilt, so knowing the first quantity tells us almost nothing about the second: no clear association.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">F</span><h2>Try It: Plot and Describe</h2></div>
+    <p class="mq-keys">Eight summer days (constructed): temperature in &deg;F and cups of lemonade sold. Type numbers only.</p>
+    <div class="card">
+      <div class="figbox"><div class="fcap">Lemonade sold and temperature (constructed data)</div><div id="l211-lem"></div>
+      <div class="scroll"><table class="dt sm"><thead><tr><th>Temperature (&deg;F)</th><th class="n">60</th><th class="n">65</th><th class="n">70</th><th class="n">75</th><th class="n">80</th><th class="n">85</th><th class="n">90</th><th class="n">95</th></tr></thead><tbody><tr><td>Cups sold</td><td class="n">20</td><td class="n">28</td><td class="n">31</td><td class="n">45</td><td class="n">52</td><td class="n">60</td><td class="n">71</td><td class="n">75</td></tr></tbody></table></div></div>
+      <div class="mcq" data-qid="l211-b1"><p class="stem"><span class="qn">1</span>What is the direction of the association in the lemonade plot?</p><div class="opts">
+        <button class="opt" data-fb="Negative would mean the points fall from left to right. Look at the plot again.">Negative</button>
+        <button class="opt" data-fb="No tilt would mean the points scatter. These climb steadily.">No clear direction</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The points rise from left to right: positive.">Positive</button>
+        <button class="opt" data-fb="Direction is positive or negative. Curved is a form.">Curved</button></div></div>
+      <div class="mcq" data-qid="l211-b2"><p class="stem"><span class="qn">2</span>Which description of form and strength fits the lemonade plot?</p><div class="opts">
+        <button class="opt" data-ok="1" data-fb="Yes. The points follow a roughly straight line and cling to it closely. No point is far from the pattern.">Roughly linear, strong, no obvious outliers</button>
+        <button class="opt" data-fb="The points do not bend into a curve, and they stay close to a line.">Curved, weak, one outlier</button>
+        <button class="opt" data-fb="The points do follow a shape. They are not scattered.">No form, no strength</button>
+        <button class="opt" data-fb="The points follow a line, but loosely is not how they sit here. They are tight.">Roughly linear, weak, two clusters</button></div></div>
+      <div class="mq" data-qid="l211-b3" data-ans="55" data-vars="" data-form="any" data-miss='[["75","That is the cups sold on the hottest day. The question asks how much sales rose."],["20","That is the cups sold on the coolest day. Subtract it from the cups sold at 95&deg;F."],["35","Check the two readings you subtracted. They are the cups sold at 95&deg;F and at 60&deg;F."]]' data-hint="Subtract the cups sold at 60&deg;F from the cups sold at 95&deg;F." data-fb="75 &minus; 20 = 55 more cups."><p class="stem"><span class="qn">3</span>By how many cups did sales rise from the coolest day to the hottest day?</p></div>
+      <div class="mcq" data-qid="l211-b4"><p class="stem"><span class="qn">4</span>Look at the price and number sold plot above. Which words describe it?</p><div class="opts">
+        <button class="opt" data-fb="The points fall from left to right, so the direction is negative.">Positive, roughly linear, strong</button>
+        <button class="opt" data-fb="A tilt is plain here: the points fall steadily.">No clear association</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The points fall from left to right, follow a straight line, and stay close to it.">Negative, roughly linear, strong</button>
+        <button class="opt" data-fb="The points do not scatter. They follow a line closely.">Negative, curved, weak</button></div></div>
+    </div>
+  </div>
+
+  <div class="next"><button class="btn ghost" data-go="two" type="button">&larr; Two Variables</button><button class="btn" data-go="cause" type="button">Next: Not Causation &rarr;</button></div>
+</section>
+
+<!-- ═════════ 03 NOT CAUSATION ═════════ -->
+<section class="panel" id="tab-cause" role="tabpanel">
+  <div class="sec">
+    <div class="sec-h"><span class="num">G</span><h2>Association Is Not Causation</h2></div>
+    <div class="card">
+      <div class="prose"><p>Seeing a pattern in a scatter plot shows that two variables are <b>associated</b>. It does not by itself show that one causes the other. In the study-hours plot it is very plausible that studying helps, but the plot alone cannot rule out a third factor, such as how motivated each student is.</p>
+      <p>A famous classroom example: in a (made-up) town, monthly ice-cream sales and monthly swimming-pool visits rise and fall together. Neither causes the other. Hot weather lifts both.</p></div>
+      <div class="third" role="img" aria-label="Hot weather points to ice-cream sales and to pool visits, while the two are only associated with each other">
+        <div class="tn tc">Hot weather</div>
+        <div class="ta"><span>lifts</span><span>lifts</span></div>
+        <div class="tr2"><div class="tn">Ice-cream sales</div><div class="tm">associated with</div><div class="tn">Pool visits</div></div>
+      </div>
+      <div class="prose"><p>Whenever you describe a relationship in this course, say <b>&ldquo;is associated with,&rdquo;</b> not &ldquo;causes,&rdquo; unless the data came from a carefully designed experiment.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">H</span><h2>Try It</h2></div>
+    <div class="card">
+      <div class="mcq" data-qid="l211-c1"><p class="stem"><span class="qn">1</span>On hot days a lemonade stand sells more cups. Why does the plot alone not prove that heat causes the sales?</p><div class="opts">
+        <button class="opt" data-fb="The points are tight, which shows a strong association. It still cannot rule out another factor.">The points are too tightly clustered</button>
+        <button class="opt" data-ok="1" data-fb="Yes. A festival on the hottest days, for instance, could be at work, and a lemonade stand is not an experiment.">Another factor could be at work, and it is not an experiment</button>
+        <button class="opt" data-fb="Eight points are enough to see a pattern. The gap between pattern and cause is something else.">Eight points are never enough to draw a plot</button>
+        <button class="opt" data-fb="A plot can be drawn with either variable on either axis. That does not decide cause.">The temperature is on the horizontal axis</button></div></div>
+      <div class="mcq" data-qid="l211-c2"><p class="stem"><span class="qn">2</span>Children with bigger shoe sizes tend to have higher reading scores (constructed). Which third factor could explain both?</p><div class="opts">
+        <button class="opt" data-fb="Shoe color does not change foot size or reading skill.">The color of the shoes</button>
+        <button class="opt" data-fb="The weather on test day might nudge a score, but it does not change anyone&rsquo;s shoe size.">The weather on the day of the test</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Older children have bigger feet and have also practiced reading longer.">The children&rsquo;s ages</button>
+        <button class="opt" data-fb="Reading does not make feet grow. Age lifts both.">Reading makes feet grow</button></div></div>
+      <div class="mcq" data-qid="l211-c3"><p class="stem"><span class="qn">3</span>Which sentence about a scatter plot of hours studied and score stays honest?</p><div class="opts">
+        <button class="opt" data-fb="That claims cause. The plot alone cannot show it.">Studying more raises the score</button>
+        <button class="opt" data-fb="That also claims cause, in the other direction.">A high score makes students study</button>
+        <button class="opt" data-fb="The points rise, so the variables are not unrelated.">Hours studied and score are unrelated</button>
+        <button class="opt" data-ok="1" data-fb="Yes. &ldquo;Is associated with&rdquo; describes the pattern without claiming cause.">More hours studied is associated with higher scores</button></div></div>
+    </div>
+  </div>
+
+  <div class="next"><button class="btn ghost" data-go="scat" type="button">&larr; Scatter Plots</button><button class="btn" data-go="line" type="button">Next: Line Graphs &rarr;</button></div>
+</section>
+
+<!-- ═════════ 04 LINE GRAPHS ═════════ -->
+<section class="panel" id="tab-line" role="tabpanel">
+  <div class="vo" data-clip="l211_line">
+    <div class="vo-head">
+      <img class="vo-face" alt="">
+      <div class="vo-who"><div class="vo-name"></div><div class="vo-title">Connect the Points in Time Order</div><div class="vo-note">An AI-generated character and voice.</div></div>
+      <div class="vo-ctl"><span class="vo-time"></span><button class="btn small vo-play" type="button">&#9654; Play</button></div>
+    </div>
+    <div class="vo-stage">
+      <div class="p3" aria-label="Tea temperature every two minutes: 90, 78, 70, 64, 60, 57 degrees, connected by a line, with the drops between readings marked">
+        <div id="l211-c3"></div>
+        <div class="slab" data-step="5">Connect only when order matters. Space the points by the true gaps.</div>
+      </div>
+    </div>
+    <div class="vo-cap" aria-live="polite"></div>
+    <div class="vo-foot"><div class="vo-bar"><div class="vo-fill"></div></div><div class="vo-dots"></div><button class="vo-tbtn" type="button" aria-expanded="false">Transcript</button></div>
+    <div class="vo-trans"></div>
+    <script type="application/json" class="vo-script">{"steps":[
+      "A cup of tea is measured every two minutes after pouring: ninety, seventy-eight, seventy, sixty-four, sixty, and fifty-seven degrees Celsius.",
+      "Time is the explanatory variable, so minutes go across and temperature goes up. Plot the six readings.",
+      "Because the order matters and in-between times make sense, connect the points. The result is a line graph, and its job is to show change.",
+      "Read the drops: twelve degrees in the first two minutes, then eight, six, four, and three. The tea cools, but not at a steady rate.",
+      "The line is steep at first and flattens later. That shape of cooling is something no single number would show.",
+      "Connect points only when order matters, never the points of a scatter plot of students. And space the points by the true time gaps."
+    ]}</script>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">I</span><h2>The Line Graph</h2></div>
+    <div class="card">
+      <div class="prose"><p>When the explanatory variable is time, the same thing measured again and again, we usually connect the points in time order. The result is a <b>line graph</b>, and its purpose is to show <b>change</b>. A cup of tea is measured every 2 minutes after it is poured (constructed values):</p></div>
+      <div class="scroll"><table class="dt sm"><thead><tr><th>Minutes</th><th class="n">0</th><th class="n">2</th><th class="n">4</th><th class="n">6</th><th class="n">8</th><th class="n">10</th></tr></thead><tbody><tr><td>Temperature (&deg;C)</td><td class="n">90</td><td class="n">78</td><td class="n">70</td><td class="n">64</td><td class="n">60</td><td class="n">57</td></tr></tbody></table></div>
+      <div class="prose"><p><b>Reading it.</b> The temperature falls the whole time, but not at a steady rate: it drops 12&deg; in the first two minutes and only 3&deg; in the last two (the drops are 12, 8, 6, 4, 3). The line is steep at first, then flattens, the shape of the cooling, which no single number would show.</p>
+      <p><b>Two rules for honest line graphs.</b> First, connect points only when the order matters and in-between values make sense (time, distance). Do not connect the points of a scatter plot like the study-hours data: there is no &ldquo;in between&rdquo; student. Second, space the points by the true time gaps.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">J</span><h2>Try It: Draw the Growth Line</h2></div>
+    <p class="mq-keys">A seedling&rsquo;s height in centimeters, measured weekly (constructed). Type numbers only.</p>
+    <div class="card">
+      <div class="figbox"><div class="fcap">Seedling height by week (constructed data)</div><div id="l211-seed"></div>
+      <div class="scroll"><table class="dt sm"><thead><tr><th>Week</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th></tr></thead><tbody><tr><td>Height (cm)</td><td class="n">2</td><td class="n">4</td><td class="n">7</td><td class="n">11</td><td class="n">14</td><td class="n">16</td><td class="n">17</td></tr></tbody></table></div></div>
+      <div class="mq" data-qid="l211-d1" data-ans="4" data-vars="" data-form="any" data-miss='[["11","That is the height in week 3. The question asks how much it grew from week 2 to week 3."],["3","That is the growth from week 1 to week 2. Subtract the week 2 height from the week 3 height."],["7","That is the height in week 2. Subtract it from the week 3 height."]]' data-hint="Subtract the week 2 height, 7, from the week 3 height, 11." data-fb="11 &minus; 7 = 4 cm."><p class="stem"><span class="qn">1</span>How many centimeters did the seedling grow from week 2 to week 3?</p></div>
+      <div class="mq" data-qid="l211-d2" data-ans="1" data-vars="" data-form="any" data-miss='[["17","That is the height in week 6. Subtract the week 5 height from it."],["2","That is the growth from week 0 to week 1, or from week 4 to week 5. Check which weeks you used."],["16","That is the height in week 5. Subtract it from the week 6 height."]]' data-hint="Subtract the week 5 height, 16, from the week 6 height, 17." data-fb="17 &minus; 16 = 1 cm."><p class="stem"><span class="qn">2</span>How many centimeters did it grow from week 5 to week 6?</p></div>
+      <div class="mcq" data-qid="l211-d3"><p class="stem"><span class="qn">3</span>When did the seedling grow fastest, and how does the line show it?</p><div class="opts">
+        <button class="opt" data-fb="The first week grew 2 cm. The line is flatter there than in the middle.">In the first week, where the line is steepest</button>
+        <button class="opt" data-fb="The last week grew only 1 cm, so the line is flattest there.">In the last week, where the line is steepest</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The growth was 2, 3, 4, 3, 2, 1: the most in week 3, where the line is steepest, then it flattens.">From week 2 to week 3, where the line is steepest</button>
+        <button class="opt" data-fb="The growth was not the same each week. The line bends.">It grew the same amount every week</button></div></div>
+      <div class="mcq" data-qid="l211-d4"><p class="stem"><span class="qn">4</span>Which data should you NOT join with a line?</p><div class="opts">
+        <button class="opt" data-fb="Readings over time can be joined: in-between times make sense.">A seedling&rsquo;s height measured each week</button>
+        <button class="opt" data-ok="1" data-fb="Yes. There is no &ldquo;in between&rdquo; student, so the points stay separate.">Heights and arm spans of ten different students</button>
+        <button class="opt" data-fb="A town counted every few years is a quantity over time, so a line graph fits.">A town&rsquo;s population counted every 10 years</button>
+        <button class="opt" data-fb="Daily readings over time can be joined.">A stock price recorded every day</button></div></div>
+    </div>
+  </div>
+
+  <div class="next"><button class="btn ghost" data-go="cause" type="button">&larr; Not Causation</button><button class="btn" data-go="pick" type="button">Next: Which Display &rarr;</button></div>
+</section>
+
+<!-- ═════════ 05 WHICH DISPLAY ═════════ -->
+<section class="panel" id="tab-pick" role="tabpanel">
+  <div class="sec">
+    <div class="sec-h"><span class="num">K</span><h2>Which Display?</h2></div>
+    <p class="mq-keys">Tap a situation, then tap the display. &ldquo;Neither&rdquo; means a different display fits better.</p>
+    <div class="place card" id="l211-sort">
+      <div class="bank">
+        <button class="chip" data-k="a" data-ans="sc" data-fb="Two numerical variables, each of 40 students measured on both: a scatter plot." data-miss="Is each student measured on two numbers?">Hours of sleep and reaction time for 40 students</button>
+        <button class="chip" data-k="b" data-ans="lg" data-fb="One quantity over time: a line graph." data-miss="Is one quantity measured again and again over time?">The price of a stock each day for a month</button>
+        <button class="chip" data-k="c" data-ans="ne" data-fb="Neither: favorite genre is categorical, so a bar chart fits." data-miss="Is genre a number? One categorical variable calls for a different display.">Favorite music genre for 40 students</button>
+        <button class="chip" data-k="d" data-ans="ne" data-fb="Neither: heights are one numerical variable, so a histogram or stem-and-leaf plot fits." data-miss="Is there one variable or two? One numerical variable calls for a different display.">The heights of 40 students</button>
+        <button class="chip" data-k="e" data-ans="lg" data-fb="Over time: a line graph, with points spaced by the true 10-year gaps." data-miss="Is one quantity measured over time?">A town&rsquo;s population every 10 years</button>
+      </div>
+      <div class="bins">
+        <div class="bin" data-bin="sc"><h4>Scatter plot</h4><div class="drop"></div></div>
+        <div class="bin" data-bin="lg"><h4>Line graph</h4><div class="drop"></div></div>
+        <div class="bin" data-bin="ne"><h4>Neither</h4><div class="drop"></div></div>
+      </div>
+      <div class="place-fb"></div>
+      <div class="tally"></div>
+    </div>
+    <div class="card">
+      <div class="mcq" data-qid="l211-e1"><p class="stem"><span class="qn">1</span>For hours of sleep and reaction time, which variable is explanatory, and why?</p><div class="opts">
+        <button class="opt" data-fb="Reaction time is the response. We ask whether it changes with sleep, not the other way round.">Reaction time, because it is a smaller number</button>
+        <button class="opt" data-fb="Both are measured on each student, but the question still makes one of them explanatory.">Neither one</button>
+        <button class="opt" data-ok="1" data-fb="Yes. We ask whether reaction time changes with sleep. The choice reflects the question, not a claim of cause.">Sleep, because of the question asked</button>
+        <button class="opt" data-fb="The data set alone does not decide. The question does.">Whichever is listed first in the table</button></div></div>
+      <div class="mcq" data-qid="l211-e2"><p class="stem"><span class="qn">2</span>What should a line graph of a town&rsquo;s population every 10 years do about the gaps between years?</p><div class="opts">
+        <button class="opt" data-fb="Equal spacing would squeeze or stretch the true time gaps.">Space the points equally, whatever the years</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Space the points by the true time gaps.">Space the points by the true years</button>
+        <button class="opt" data-fb="A line graph keeps the points in time order, and the gaps matter.">Skip the years with no data</button>
+        <button class="opt" data-fb="Time goes on the horizontal axis, with the response up.">Put the years on the vertical axis</button></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="num">L</span><h2>Desmos for the Arithmetic</h2></div>
+    <div class="card">
+      <div class="prose"><p>Desmos Scientific does not draw scatter plots, so the plots here are drawn for you. Use Desmos for the arithmetic that describes them. The tea fell from 90&deg; to 57&deg; in 10 minutes, so the average drop per minute is a division: type <code>(57-90)/10</code> and Desmos answers &minus;3.3. The drop between two readings is a subtraction you can see: type <code>78-90</code>.</p></div>
+      <div class="mq" data-qid="l211-f1" data-ans="-14" data-vars="" data-form="any" data-miss='[["14","Check the sign: the tea cooled, so the change is negative."],["-6","That is the change from 70 to 64 only. Start from the reading at minute 2."],["142","That adds the readings. Subtract them: later minus earlier."]]' data-hint="Type 64-78 in Desmos: the reading at minute 6 minus the reading at minute 2." data-fb="64 &minus; 78 = &minus;14 degrees."><p class="stem"><span class="qn">1</span>The tea read 78&deg; at minute 2 and 64&deg; at minute 6. What does <code>64-78</code> return?</p></div>
+      <div class="mq" data-qid="l211-f2" data-ans="-5" data-vars="" data-form="any" data-miss='[["5","Check the sign: the temperature fell, so the average change is negative."],["-20","That is the total change. Divide it by the 4 minutes."],["-10","That divides by the 2 readings. Divide by the 4 minutes instead."]]' data-hint="Type (70-90)/4 in Desmos." data-fb="(70 &minus; 90) &divide; 4 = &minus;5 degrees per minute."><p class="stem"><span class="qn">2</span>Over the first 4 minutes the tea fell from 90&deg; to 70&deg;. What does <code>(70-90)/4</code> return, the average change per minute?</p></div>
+    </div>
+    <div class="aside"><span class="label">Optional</span>A language tool can describe a scatter plot only from the numbers you give it, and it may slip from &ldquo;is associated with&rdquo; to &ldquo;causes.&rdquo; This page does not need any AI tool. If you choose to try one, first write your own four-word description of the hours and score plot, then paste the table and ask it for direction, form, strength, and unusual points. Compare, ask which numbers it used, and mark the moment it claims a cause.</div>
+  </div>
+
+  <div class="next"><button class="btn ghost" data-go="line" type="button">&larr; Line Graphs</button><button class="btn" data-go="set" type="button">Next: Problem Set &rarr;</button></div>
+</section>
+
+<!-- ═════════ 06 PROBLEM SET ═════════ -->
+<section class="panel" id="tab-set" role="tabpanel">
+  <div class="pset">
+    <div class="pset-top">
+      <label class="field" style="margin:0"><span class="label">Your name</span><br><input class="name" type="text" autocomplete="name" placeholder="First and last name"></label>
+      <div class="score"><div><b data-score="done">0</b>solved</div><div><b data-score="first">0</b>first try</div></div>
+    </div>
+    <p class="mq-keys">Type numbers only.</p>
+
+    <div class="card">
+      <div class="prose"><p>Nine students record their hours of sleep and the number of mistakes they made on a proofreading test (constructed).</p></div>
+      <div class="figbox"><div class="fcap">Mistakes and hours of sleep (constructed data)</div><div id="l211-sleep"></div>
+      <div class="scroll"><table class="dt sm"><thead><tr><th>Sleep (h)</th><th class="n">5</th><th class="n">5.5</th><th class="n">6</th><th class="n">6.5</th><th class="n">7</th><th class="n">7.5</th><th class="n">8</th><th class="n">8.5</th><th class="n">9</th></tr></thead><tbody><tr><td>Mistakes</td><td class="n">9</td><td class="n">8</td><td class="n">8</td><td class="n">6</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n">3</td><td class="n">2</td></tr></tbody></table></div></div>
+      <div class="mcq" data-qid="l211-p1"><p class="stem"><span class="qn">1</span>Which variable is explanatory, and which is the response?</p><div class="opts">
+        <button class="opt" data-fb="That reverses them. The question asks whether the mistakes change with sleep.">Mistakes explanatory, sleep response</button>
+        <button class="opt" data-fb="Both are numerical variables, and each plays a part in the question.">Both are explanatory</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Sleep goes on the horizontal axis, mistakes on the vertical axis.">Sleep explanatory, mistakes response</button>
+        <button class="opt" data-fb="The students are the individuals, not a variable.">Students explanatory, mistakes response</button></div></div>
+      <div class="mcq" data-qid="l211-p2"><p class="stem"><span class="qn">2</span>What is the direction of the association?</p><div class="opts">
+        <button class="opt" data-fb="Positive means the points rise from left to right. These fall.">Positive</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The points fall from left to right: negative.">Negative</button>
+        <button class="opt" data-fb="No tilt would mean the points scatter. These fall steadily.">None</button>
+        <button class="opt" data-fb="Direction is positive or negative. Curved is a form.">Curved</button></div></div>
+      <div class="mcq" data-qid="l211-p3"><p class="stem"><span class="qn">3</span>Which description of form, strength, and unusual points fits?</p><div class="opts">
+        <button class="opt" data-fb="The points follow a line closely and none stands apart, so it is not weak and has no outlier.">Roughly linear, weak, one outlier</button>
+        <button class="opt" data-fb="The points do not bend into a curve, and they cling closely to a line.">Curved, strong, no outliers</button>
+        <button class="opt" data-fb="The points do follow a shape. They are not scattered.">No form, no strength</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The points follow a roughly straight line, cling to it closely, and none is far from the pattern.">Roughly linear, strong, no obvious outliers</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="prose"><p>A reporter writes: &ldquo;Sleeping more makes students make fewer mistakes.&rdquo;</p></div>
+      <div class="mcq" data-qid="l211-p4"><p class="stem"><span class="qn">4</span>Which rewrite says only what the data show?</p><div class="opts">
+        <button class="opt" data-fb="That still claims cause: it says sleep brings the mistakes down.">More sleep leads to fewer mistakes</button>
+        <button class="opt" data-fb="That claims cause in the other direction.">Making fewer mistakes lets students sleep more</button>
+        <button class="opt" data-ok="1" data-fb="Yes. It describes the pattern with &ldquo;is associated with&rdquo; and does not claim cause.">In these students, more sleep is associated with fewer mistakes</button>
+        <button class="opt" data-fb="The points fall steadily, so the variables are not unrelated.">Sleep and mistakes are unrelated</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="prose"><p>A town&rsquo;s population in thousands (constructed): 2000: 31, 2005: 34, 2010: 40, 2015: 43, 2020: 44.</p></div>
+      <div class="figbox"><div class="fcap">Town population, spaced by the true years (constructed data)</div><div id="l211-pop"></div><div class="fcap2">The vertical axis starts at 25.</div></div>
+      <div class="mq" data-qid="l211-p5" data-ans="6" data-vars="" data-form="any" data-miss='[["40","That is the population in 2010. Subtract the 2005 population from it."],["3","That is the change from 2000 to 2005. Use the 2005 to 2010 interval."],["9","That is the change from 2000 to 2010, two intervals together."]]' data-hint="Subtract the 2005 population, 34, from the 2010 population, 40." data-fb="40 &minus; 34 = 6 thousand."><p class="stem"><span class="qn">5</span>By how many thousand did the population change from 2005 to 2010?</p></div>
+      <div class="mq" data-qid="l211-p6" data-ans="1" data-vars="" data-form="any" data-miss='[["44","That is the population in 2020. Subtract the 2015 population from it."],["3","That is the change from 2010 to 2015. Use the 2015 to 2020 interval."],["13","That is the change from 2000 to 2020 in total. Use only 2015 to 2020."]]' data-hint="Subtract the 2015 population, 43, from the 2020 population, 44." data-fb="44 &minus; 43 = 1 thousand."><p class="stem"><span class="qn">6</span>By how many thousand did the population change from 2015 to 2020?</p></div>
+      <div class="mcq" data-qid="l211-p7"><p class="stem"><span class="qn">7</span>Find the change in each five-year interval. In which interval did the population grow fastest?</p><div class="opts">
+        <button class="opt" data-fb="From 31 to 34 is a smaller change than another interval. Compare all four.">2000 to 2005</button>
+        <button class="opt" data-ok="1" data-fb="Yes. The changes are 3, 6, 3, and 1 thousand. The largest, 6, is where the line is steepest.">2005 to 2010</button>
+        <button class="opt" data-fb="From 40 to 43 is a smaller change than another interval. Compare all four.">2010 to 2015</button>
+        <button class="opt" data-fb="From 43 to 44 is the smallest change of all. Compare all four.">2015 to 2020</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="prose"><p>For each situation, choose scatter plot, line graph, or neither.</p></div>
+      <div class="mcq" data-qid="l211-p8"><p class="stem"><span class="qn">8</span>The heights and arm spans of 30 students.</p><div class="opts">
+        <button class="opt" data-ok="1" data-fb="Yes. Two numerical variables measured on each student: a scatter plot.">Scatter plot</button>
+        <button class="opt" data-fb="There is no time order, and no &ldquo;in between&rdquo; student to join.">Line graph</button>
+        <button class="opt" data-fb="Two numbers for each student call for a scatter plot.">Neither; a histogram</button>
+        <button class="opt" data-fb="Two numbers for each student call for a scatter plot.">Neither; a bar chart</button></div></div>
+      <div class="mcq" data-qid="l211-p9"><p class="stem"><span class="qn">9</span>The number of students in each of 6 clubs.</p><div class="opts">
+        <button class="opt" data-fb="There is one categorical variable, not two numbers per student.">Scatter plot</button>
+        <button class="opt" data-fb="The clubs are not in time order.">Line graph</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Categories with counts: a bar chart is the better display.">Neither; a bar chart</button>
+        <button class="opt" data-fb="A histogram is for one numerical variable on a number line. Clubs are categories.">Neither; a histogram</button></div></div>
+      <div class="mcq" data-qid="l211-p10"><p class="stem"><span class="qn">10</span>A pond&rsquo;s water level measured each week for a year.</p><div class="opts">
+        <button class="opt" data-ok="1" data-fb="Yes. One quantity measured again and again over time: a line graph.">Line graph</button>
+        <button class="opt" data-fb="The week is the explanatory variable, so the points are joined in time order, which makes this a line graph.">Scatter plot with the points left separate</button>
+        <button class="opt" data-fb="One quantity over time fits a line graph.">Neither; a circle graph</button>
+        <button class="opt" data-fb="One quantity over time fits a line graph.">Neither; a box plot</button></div></div>
+      <div class="mcq" data-qid="l211-p11"><p class="stem"><span class="qn">11</span>The ages of 50 shoppers.</p><div class="opts">
+        <button class="opt" data-fb="There is one numerical variable, not two.">Scatter plot</button>
+        <button class="opt" data-fb="There is no time order to follow.">Line graph</button>
+        <button class="opt" data-fb="A circle graph is for parts of a whole.">Neither; a circle graph</button>
+        <button class="opt" data-ok="1" data-fb="Yes. One numerical variable with many values: a histogram or stem-and-leaf plot is the better display.">Neither; a histogram</button></div></div>
+      <div class="mcq" data-qid="l211-p12"><p class="stem"><span class="qn">12</span>Minutes of exercise per day and resting pulse for 25 adults.</p><div class="opts">
+        <button class="opt" data-fb="The adults are not in time order, so there is nothing to join.">Line graph</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Two numerical variables measured on each adult: a scatter plot.">Scatter plot</button>
+        <button class="opt" data-fb="Two numbers for each adult call for a scatter plot.">Neither; a bar chart</button>
+        <button class="opt" data-fb="Two numbers for each adult call for a scatter plot.">Neither; a box plot</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="prose"><p>Twelve students: birth month (1 to 12) and quiz score (constructed).</p></div>
+      <div class="figbox"><div class="fcap">Quiz score and birth month (constructed data)</div><div id="l211-none"></div></div>
+      <div class="mcq" data-qid="l211-p13"><p class="stem"><span class="qn">13</span>This plot shows no clear association. What does that tell a reader?</p><div class="opts">
+        <button class="opt" data-fb="No tilt does not mean the points are wrong. It says the pattern is missing.">The quiz scores were recorded incorrectly</button>
+        <button class="opt" data-fb="No association means knowing one number tells you almost nothing about the other.">Birth month causes the quiz score</button>
+        <button class="opt" data-ok="1" data-fb="Yes. Knowing the birth month tells us almost nothing about the score. It does not show that no third factor exists elsewhere.">Birth month tells us almost nothing about the score</button>
+        <button class="opt" data-fb="Quiz score depends on many things. This plot cannot show that any is irrelevant.">Nothing at all affects a quiz score</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="field"><p class="q">14. A reporter writes: &ldquo;Sleeping more makes students make fewer mistakes.&rdquo; In two or three sentences, say what the sleep and mistakes data actually show, why the reporter&rsquo;s wording goes further than the data, and name one other factor that could be at work.</p>
+        <textarea class="jbox" id="l211-p14" data-label="14. What the data show, and why cause goes too far" data-min="25"></textarea></div>
+    </div>
+
+    <div class="pdfbar"><button class="btn" data-pdf type="button">Download my work (PDF)</button><span class="hint">Lists each answer and whether you had it on the first try.</span><span class="print-note"></span></div>
+  </div>
+  <div class="next"><button class="btn ghost" data-go="pick" type="button">&larr; Which Display</button><span></span></div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap"><span>Optima Academy Online · Probability and Statistics Honors · Week 21</span><span>Academic Design and Curriculum (AcDC) · © Optima Academy Online</span></div></footer>
+<script type="application/json" id="page-config">{"key": "psh-s2-l211", "title": "Bivariate Displays", "course": "Probability and Statistics Honors", "teacher": {"full": "Dr. Oswaldo Usborne", "short": "Dr. Usborne"}, "footer": "Probability and Statistics Honors · Week 21 · Bivariate Displays", "pdfTag": "PSH_S2_L211"}</script>
+<script type="application/json" id="page-assets">{"img": {"usb": {"src": "data:image/jpeg;base64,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", "alt": ""}}, "l211_two": {"audio": "audio/psh-s2-l211-two.mp3", "words": [[0.0, 0.4, "Until"], [0.48, 0.8, "now"], [1.12, 1.36, "every"], [1.6, 1.84, "display"], [1.96, 2.48, "described"], [2.64, 2.8, "one"], [2.88, 3.72, "variable."], [4.0, 4.16, "Some"], [4.2, 4.24, "of"], [4.32, 4.48, "the"], [4.6, 4.72, "best"], [4.8, 5.28, "questions"], [5.36, 5.84, "involve"], [5.96, 6.08, "two"], [6.16, 6.56, "numbers"], [6.68, 6.8, "for"], [6.88, 7.12, "every"], [7.2, 8.08, "individual,"], [8.2, 8.32, "like"], [8.48, 8.8, "hours"], [8.88, 9.36, "studied"], [9.48, 9.6, "and"], [9.68, 9.92, "quiz"], [10.08, 10.72, "score."], [10.8, 11.12, "That"], [11.2, 11.36, "is"], [11.44, 12.16, "bivariate"], [12.32, 12.56, "data."], [13.12, 13.52, "Student"], [13.68, 13.92, "one"], [14.0, 14.4, "studied"], [14.48, 14.64, "one"], [14.72, 15.12, "hour"], [15.16, 15.2, "and"], [15.28, 15.64, "scored"], [15.68, 16.72, "fifty-two."], [16.8, 17.12, "Student"], [17.2, 17.84, "two,"], [17.92, 18.0, "one"], [18.08, 18.4, "hour"], [18.48, 18.72, "and"], [18.84, 19.6, "sixty."], [19.68, 19.84, "Each"], [19.92, 20.32, "student"], [20.48, 20.56, "is"], [20.72, 20.88, "one"], [20.96, 21.56, "row."], [21.84, 22.0, "If"], [22.08, 22.16, "we"], [22.28, 22.64, "suspect"], [22.8, 22.96, "one"], [23.12, 23.52, "variable"], [23.6, 23.84, "helps"], [24.04, 24.24, "explain"], [24.32, 24.4, "the"], [24.48, 25.04, "other,"], [25.12, 25.28, "call"], [25.36, 25.52, "it"], [25.56, 25.6, "the"], [25.68, 26.48, "explanatory"], [26.56, 27.32, "variable."], [27.6, 27.68, "The"], [27.76, 28.08, "other"], [28.24, 28.4, "is"], [28.44, 28.48, "the"], [28.84, 29.44, "response."], [29.68, 30.08, "Hours"], [30.4, 30.92, "explain;"], [31.12, 31.52, "score"], [31.68, 32.4, "responds."], [32.88, 33.68, "Explanatory"], [33.76, 34.0, "goes"], [34.08, 34.16, "on"], [34.2, 34.24, "the"], [34.32, 34.88, "horizontal"], [35.04, 35.76, "axis,"], [36.08, 36.4, "response"], [36.48, 36.56, "on"], [36.64, 36.72, "the"], [36.8, 37.12, "vertical"], [37.2, 37.92, "axis."], [38.16, 38.96, "Always,"], [39.04, 39.12, "so"], [39.2, 39.52, "readers"], [39.6, 39.76, "know"], [39.92, 40.08, "which"], [40.16, 40.32, "way"], [40.36, 40.4, "to"], [40.48, 40.8, "look."], [41.36, 41.52, "Each"], [41.6, 41.92, "student"], [42.0, 42.4, "becomes"], [42.56, 42.72, "one"], [42.8, 43.6, "point:"], [43.68, 44.0, "across"], [44.08, 44.16, "by"], [44.32, 45.04, "hours,"], [45.12, 45.28, "up"], [45.44, 45.6, "by"], [45.68, 46.16, "score."], [46.64, 46.96, "Student"], [47.12, 47.28, "one"], [47.36, 47.68, "lands"], [47.76, 47.84, "at"], [48.0, 48.08, "one"], [48.24, 48.64, "hour,"], [48.68, 49.76, "fifty-two."], [49.84, 49.92, "Ten"], [50.0, 50.8, "students,"], [50.88, 50.96, "ten"], [51.04, 51.84, "points."], [52.16, 52.48, "Calling"], [52.56, 52.88, "hours"], [53.0, 53.76, "explanatory"], [53.84, 53.92, "is"], [54.0, 54.24, "about"], [54.4, 54.56, "how"], [54.64, 54.8, "we"], [54.96, 55.12, "ask"], [55.16, 55.2, "the"], [55.36, 56.04, "question."], [56.24, 56.32, "It"], [56.4, 56.48, "does"], [56.56, 56.8, "not"], [56.88, 57.12, "claim"], [57.2, 57.36, "that"], [57.56, 57.76, "hours"], [57.84, 58.24, "cause"], [58.28, 58.32, "the"], [58.4, 59.04, "score."]]}, "l211_four": {"audio": "audio/psh-s2-l211-four.mp3", "words": [[0.0, 0.08, "To"], [0.16, 0.56, "describe"], [0.6, 0.64, "a"], [0.72, 1.04, "scatter"], [1.12, 1.76, "plot,"], [1.84, 2.08, "use"], [2.24, 2.48, "four"], [2.56, 2.96, "words"], [3.04, 3.12, "in"], [3.2, 3.36, "this"], [3.44, 4.32, "order:"], [4.4, 5.44, "direction,"], [5.52, 6.32, "form,"], [6.4, 7.2, "strength,"], [7.32, 7.44, "and"], [7.6, 8.16, "unusual"], [8.32, 9.12, "points."], [9.44, 9.6, "Here"], [9.68, 9.76, "are"], [9.84, 9.92, "ten"], [10.0, 10.4, "students"], [10.56, 10.8, "again."], [11.44, 12.08, "Direction."], [12.56, 12.64, "The"], [12.72, 13.04, "points"], [13.12, 13.44, "rise"], [13.56, 13.68, "from"], [13.76, 14.0, "left"], [14.08, 14.16, "to"], [14.24, 14.8, "right,"], [14.88, 15.04, "so"], [15.12, 15.2, "the"], [15.6, 16.0, "association"], [16.08, 16.24, "is"], [16.32, 17.28, "positive."], [17.36, 17.44, "If"], [17.56, 17.68, "they"], [17.76, 18.32, "fell,"], [18.36, 18.4, "it"], [18.48, 18.56, "would"], [18.6, 18.64, "be"], [18.72, 19.28, "negative."], [20.32, 20.88, "Form."], [20.96, 21.12, "The"], [21.28, 21.36, "points"], [21.68, 21.76, "follow"], [21.92, 22.0, "a"], [22.24, 22.48, "roughly"], [22.8, 22.88, "straight"], [23.2, 23.76, "line."], [23.84, 24.0, "Other"], [24.32, 24.4, "plots"], [24.64, 24.68, "follow"], [24.72, 24.8, "a"], [25.28, 25.56, "curve,"], [25.68, 25.84, "or"], [25.92, 26.08, "no"], [26.24, 26.32, "shape"], [26.4, 26.48, "at"], [26.64, 27.76, "all."], [28.24, 28.48, "Strength."], [28.64, 28.84, "How"], [29.04, 29.2, "tightly"], [29.24, 29.28, "do"], [29.36, 29.68, "the"], [29.76, 30.08, "points"], [30.16, 30.24, "cling"], [30.28, 30.32, "to"], [30.4, 30.8, "the"], [31.28, 31.6, "form?"], [31.68, 31.84, "Here"], [31.96, 32.08, "they"], [32.16, 32.4, "stay"], [32.48, 32.56, "close"], [32.6, 32.64, "to"], [32.72, 33.04, "the"], [33.28, 33.44, "line,"], [33.52, 33.56, "so"], [33.6, 34.32, "the"], [34.4, 34.56, "association"], [34.64, 34.8, "is"], [34.96, 35.44, "fairly"], [35.52, 36.32, "strong."], [36.64, 37.2, "Unusual"], [37.44, 37.84, "points."], [38.0, 38.16, "Is"], [38.24, 38.48, "any"], [38.72, 38.88, "point"], [38.96, 39.12, "far"], [39.16, 39.2, "from"], [39.28, 39.68, "the"], [39.92, 40.56, "pattern?"], [40.72, 40.88, "Here"], [40.96, 41.2, "none"], [41.44, 41.68, "is,"], [41.76, 41.84, "so"], [41.96, 42.08, "there"], [42.2, 42.32, "are"], [42.48, 42.64, "no"], [42.8, 43.12, "obvious"], [43.52, 43.92, "outliers,"], [44.0, 44.08, "and"], [44.16, 44.72, "no"], [44.8, 45.44, "clusters."], [45.52, 45.56, "Put"], [45.6, 45.76, "it"], [46.0, 47.2, "together:"], [47.52, 47.84, "positive,"], [47.92, 48.48, "roughly"], [48.88, 49.12, "linear,"], [49.2, 49.84, "fairly"], [50.24, 50.56, "strong,"], [50.72, 50.88, "no"], [51.12, 51.44, "obvious"], [51.92, 52.72, "outliers."], [52.8, 52.88, "That"], [52.96, 53.12, "is"], [53.2, 53.36, "the"], [53.44, 54.0, "full"], [54.08, 54.16, "description"], [54.24, 54.48, "of"], [54.56, 54.72, "these"], [54.8, 55.36, "ten"], [55.6, 55.68, "students."]]}, "l211_line": {"audio": "audio/psh-s2-l211-line.mp3", "words": [[0.0, 0.16, "A"], [0.24, 0.32, "cup"], [0.36, 0.4, "of"], [0.56, 0.8, "tea"], [0.88, 0.96, "is"], [1.04, 1.44, "measured"], [1.52, 1.84, "every"], [1.92, 2.08, "two"], [2.24, 2.56, "minutes"], [2.64, 2.88, "after"], [2.96, 3.84, "pouring:"], [3.92, 4.72, "ninety,"], [4.8, 5.92, "seventy-eight,"], [5.96, 6.72, "seventy,"], [6.8, 7.92, "sixty-four,"], [8.0, 8.72, "sixty,"], [8.84, 8.96, "and"], [9.0, 9.6, "fifty-seven"], [9.68, 10.08, "degrees"], [10.16, 11.28, "Celsius."], [11.48, 11.68, "Time"], [11.76, 11.84, "is"], [11.92, 11.96, "the"], [12.0, 12.72, "explanatory"], [12.8, 13.6, "variable,"], [13.68, 13.92, "so"], [14.08, 14.4, "minutes"], [14.44, 14.48, "go"], [14.56, 15.12, "across"], [15.2, 15.44, "and"], [15.52, 16.0, "temperature"], [16.08, 16.24, "goes"], [16.4, 16.64, "up."], [17.12, 17.36, "Plot"], [17.44, 17.52, "the"], [17.6, 17.84, "six"], [17.92, 18.76, "readings."], [19.04, 19.36, "Because"], [19.44, 19.52, "the"], [19.6, 19.84, "order"], [19.92, 20.48, "matters"], [20.56, 20.8, "and"], [20.88, 21.36, "in-between"], [21.44, 21.76, "times"], [21.84, 21.92, "make"], [22.08, 22.72, "sense,"], [22.92, 23.12, "connect"], [23.16, 23.2, "the"], [23.36, 24.0, "points."], [24.24, 24.32, "The"], [24.56, 24.8, "result"], [24.88, 24.96, "is"], [25.04, 25.12, "a"], [25.2, 25.44, "line"], [25.52, 26.08, "graph,"], [26.16, 26.24, "and"], [26.32, 26.56, "its"], [26.64, 26.88, "job"], [26.96, 27.04, "is"], [27.12, 27.2, "to"], [27.28, 27.44, "show"], [27.6, 28.4, "change."], [28.72, 28.88, "Read"], [28.96, 29.04, "the"], [29.28, 30.0, "drops:"], [30.08, 30.24, "twelve"], [30.32, 30.72, "degrees"], [30.8, 30.88, "in"], [30.92, 30.96, "the"], [31.04, 31.28, "first"], [31.36, 31.44, "two"], [31.52, 32.24, "minutes,"], [32.36, 32.48, "then"], [32.56, 33.36, "eight,"], [33.44, 34.16, "six,"], [34.32, 34.72, "four,"], [34.76, 34.8, "and"], [34.96, 35.56, "three."], [35.84, 35.92, "The"], [36.0, 36.16, "tea"], [36.32, 36.88, "cools,"], [37.04, 37.2, "but"], [37.36, 37.52, "not"], [37.6, 37.68, "at"], [37.72, 37.76, "a"], [37.84, 38.08, "steady"], [38.16, 38.56, "rate."], [38.96, 39.04, "The"], [39.12, 39.36, "line"], [39.44, 39.52, "is"], [39.64, 39.84, "steep"], [39.92, 40.0, "at"], [40.08, 40.4, "first"], [40.48, 40.64, "and"], [40.72, 41.2, "flattens"], [41.36, 41.6, "later."], [42.08, 42.24, "That"], [42.32, 42.56, "shape"], [42.6, 42.64, "of"], [42.72, 43.12, "cooling"], [43.2, 43.28, "is"], [43.36, 43.76, "something"], [43.92, 44.08, "no"], [44.24, 44.48, "single"], [44.56, 44.8, "number"], [44.88, 45.04, "would"], [45.12, 45.64, "show."], [45.92, 46.24, "Connect"], [46.32, 46.72, "points"], [46.8, 47.12, "only"], [47.2, 47.28, "when"], [47.44, 47.68, "order"], [47.76, 48.56, "matters,"], [48.72, 48.96, "never"], [49.04, 49.12, "the"], [49.24, 49.36, "points"], [49.44, 49.48, "of"], [49.52, 49.56, "a"], [49.6, 49.92, "scatter"], [50.0, 50.16, "plot"], [50.2, 50.24, "of"], [50.32, 50.88, "students."], [51.36, 51.52, "And"], [51.6, 51.92, "space"], [52.0, 52.08, "the"], [52.16, 52.4, "points"], [52.48, 52.56, "by"], [52.64, 52.72, "the"], [52.8, 53.04, "true"], [53.12, 53.36, "time"], [53.44, 54.08, "gaps."]]}}</script>
+<script>
+/* l211: every plot is computed from its numbers; the fitted line is least squares on the ten study points */
+(function(){
+  function r1(n){ return Math.round(n * 10) / 10; }
+  function put(id, h){ var e = document.getElementById(id); if (e) e.innerHTML = h; }
+  function g(st){ return st === undefined ? '<g>' : '<g data-step="' + st + '">'; }
+  var MIN = '−';
+
+  function plot(o){
+    var W = 340, H = o.H || 236, L = 44, R = 12, Tp = 20, B = 48, pw = W - L - R, ph = H - Tp - B, s, i, v;
+    function X(x){ return r1(L + (x - o.x[0]) / (o.x[1] - o.x[0]) * pw); }
+    function Y(y){ return r1(Tp + ph - (y - o.y[0]) / (o.y[1] - o.y[0]) * ph); }
+    s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + o.aria + '">';
+    s += g(o.axs);
+    for (v = o.y[0]; v <= o.y[1] + 1e-9; v += o.y[2]) s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="tk" x="' + (L - 6) + '" y="' + r1(Y(v) + 3.5) + '" text-anchor="end">' + v + '</text>';
+    for (v = o.x[0]; v <= o.x[1] + 1e-9; v += o.x[2]) s += '<line class="gl" x1="' + X(v) + '" x2="' + X(v) + '" y1="' + Tp + '" y2="' + (Tp + ph) + '"/><text class="tk" x="' + X(v) + '" y="' + (Tp + ph + 15) + '" text-anchor="middle">' + v + '</text>';
+    s += '<line class="ax" x1="' + L + '" x2="' + (W - R) + '" y1="' + (Tp + ph) + '" y2="' + (Tp + ph) + '"/><line class="ax" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (Tp + ph) + '"/>';
+    s += '<text class="at" x="' + L + '" y="11">' + o.yl + '</text><text class="at" x="' + r1(L + pw / 2) + '" y="' + (H - 5) + '" text-anchor="middle">' + o.xl + '</text></g>';
+    if (o.fit) {
+      var n = o.pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0, mnx = 1e9, mxx = -1e9;
+      o.pts.forEach(function(p){ sx += p[0]; sy += p[1]; sxx += p[0] * p[0]; sxy += p[0] * p[1]; mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); });
+      var b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+      if (o.resid) { s += g(o.resid); o.pts.forEach(function(p){ s += '<line class="rs" x1="' + X(p[0]) + '" x2="' + X(p[0]) + '" y1="' + Y(p[1]) + '" y2="' + Y(a + b * p[0]) + '"/>'; }); s += '</g>'; }
+      s += g(o.fit) + '<line class="fit" x1="' + X(mnx - .3) + '" x2="' + X(mxx + .3) + '" y1="' + Y(a + b * (mnx - .3)) + '" y2="' + Y(a + b * (mxx + .3)) + '"/></g>';
+    }
+    if (o.conn) { s += g(o.conn.s) + '<polyline class="cn" points="' + o.pts.map(function(p){ return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '"/></g>'; }
+    o.pts.forEach(function(p, i){ s += g(o.ps ? o.ps(i) : undefined) + '<circle class="pt" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="' + (o.r || 4.6) + '"/></g>'; });
+    if (o.arrow) {
+      var A = o.arrow, x1 = X(A.x1), y1 = Y(A.y1), x2 = X(A.x2), y2 = Y(A.y2), an = Math.atan2(y2 - y1, x2 - x1), hx = 9;
+      s += g(A.s) + '<line class="fit" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/><polygon fill="#C43D27" points="' + x2 + ',' + y2 + ' ' + r1(x2 - hx * Math.cos(an - .45)) + ',' + r1(y2 - hx * Math.sin(an - .45)) + ' ' + r1(x2 - hx * Math.cos(an + .45)) + ',' + r1(y2 - hx * Math.sin(an + .45)) + '"/></g>';
+    }
+    (o.notes || []).forEach(function(t){ s += g(t.s) + '<text class="an" x="' + X(t.x) + '" y="' + Y(t.y) + '" text-anchor="' + (t.a || 'middle') + '">' + t.t + '</text></g>'; });
+    return s + '</svg>';
+  }
+
+  var HRS = [1, 1, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6], SCR = [52, 60, 58, 66, 70, 68, 76, 80, 79, 88];
+  var STUDY = HRS.map(function(h, i){ return [h, SCR[i]]; });
+  var tt = '';
+  STUDY.forEach(function(p, i){ tt += '<tr><td>' + (i + 1) + '</td><td class="n">' + p[0] + '</td><td class="n">' + p[1] + '</td></tr>'; });
+  put('l211-tt', tt);
+  var ST = { x: [0, 7, 1], y: [40, 100, 20], xl: 'Hours studied (explanatory)', yl: 'Quiz score (response)' };
+  function mk(extra){ var o = {}, k; for (k in ST) o[k] = ST[k]; for (k in extra) o[k] = extra[k]; o.pts = STUDY; return o; }
+  put('l211-hero', plot(mk({ H: 214, aria: 'Scatter plot of hours studied and quiz score for ten students, rising from left to right' })));
+  put('l211-c1', plot(mk({ axs: 3, ps: function(i){ return i === 0 ? 4 : 5; }, aria: 'Scatter plot being built: hours studied across, quiz score up, one point per student' })));
+  put('l211-c2', plot(mk({ arrow: { x1: 3.8, y1: 46, x2: 5.6, y2: 62, s: 1 }, fit: 2, resid: 3, notes: [{ x: .3, y: 96, a: 'start', t: 'No point far from the pattern', s: 4 }],
+    aria: 'Scatter plot of hours and score with a red arrow rising, a straight line through the points, short gaps from each point to the line, and a note that no point is far from the pattern' })));
+  put('l211-pr', plot({ pts: [[2, 95], [3, 88], [4, 80], [5, 71], [6, 66], [7, 52], [8, 47], [9, 38]], x: [0, 10, 2], y: [20, 100, 20], xl: 'Price in dollars', yl: 'Number sold', aria: 'Scatter plot of price and number sold: the points fall from left to right' }));
+  put('l211-un', plot({ pts: [[1, 5], [2, 2], [3, 7], [4, 3], [5, 8], [6, 4], [7, 6], [8, 5]], x: [0, 9, 3], y: [0, 10, 5], xl: 'First quantity', yl: 'Second quantity', aria: 'Scatter plot of two unrelated quantities: the points scatter with no tilt' }));
+  put('l211-lem', plot({ pts: [[60, 20], [65, 28], [70, 31], [75, 45], [80, 52], [85, 60], [90, 71], [95, 75]], x: [50, 100, 10], y: [0, 80, 20], xl: 'Temperature (°F)', yl: 'Cups sold', aria: 'Scatter plot of cups of lemonade sold against temperature for eight days' }));
+  put('l211-c3', plot({ pts: [[0, 90], [2, 78], [4, 70], [6, 64], [8, 60], [10, 57]], x: [0, 10, 2], y: [40, 100, 20], xl: 'Minutes since poured (explanatory)', yl: 'Temperature in °C', axs: 1, ps: function(){ return 1; }, conn: { s: 2 },
+    notes: [{ x: 1.3, y: 87, t: MIN + '12', s: 3 }, { x: 3.3, y: 77, t: MIN + '8', s: 3 }, { x: 5.3, y: 70, t: MIN + '6', s: 3 }, { x: 7.3, y: 64, t: MIN + '4', s: 3 }, { x: 9.3, y: 60, t: MIN + '3', s: 3 }],
+    aria: 'Line graph of tea temperature every two minutes: 90, 78, 70, 64, 60, 57 degrees, with the drops between readings marked' }));
+  put('l211-seed', plot({ pts: [[0, 2], [1, 4], [2, 7], [3, 11], [4, 14], [5, 16], [6, 17]], x: [0, 6, 1], y: [0, 20, 5], xl: 'Week', yl: 'Height (cm)', conn: {}, aria: 'Line graph of seedling height by week: 2, 4, 7, 11, 14, 16, 17 centimeters' }));
+  put('l211-sleep', plot({ pts: [[5, 9], [5.5, 8], [6, 8], [6.5, 6], [7, 5], [7.5, 5], [8, 3], [8.5, 3], [9, 2]], x: [4, 10, 1], y: [0, 10, 2], xl: 'Hours of sleep (explanatory)', yl: 'Mistakes (response)', aria: 'Scatter plot of mistakes against hours of sleep for nine students' }));
+  put('l211-pop', plot({ pts: [[2000, 31], [2005, 34], [2010, 40], [2015, 43], [2020, 44]], x: [2000, 2020, 5], y: [25, 50, 5], xl: 'Year', yl: 'Population (thousands)', conn: {}, aria: 'Line graph of a town population in thousands: 31 in 2000, 34 in 2005, 40 in 2010, 43 in 2015, 44 in 2020, points spaced by the true years' }));
+  put('l211-none', plot({ pts: [[1, 72], [2, 85], [3, 64], [4, 90], [5, 78], [6, 70], [7, 88], [8, 66], [9, 81], [10, 75], [11, 92], [12, 69]], x: [0, 12, 2], y: [50, 100, 10], xl: 'Birth month (1 to 12)', yl: 'Quiz score', aria: 'Scatter plot of quiz score against birth month for twelve students: the points scatter with no tilt' }));
+})();
+</script>
+<script>
+window.ASK = {
+  scope: 'two numerical variables, explanatory and response variables, scatter plots and how to describe them, association versus causation, line graphs, and choosing a bivariate display',
+  quick: ['What are explanatory and response variables?', 'How do I describe a scatter plot?', 'Why is association not causation?'],
+  practice: /(lemonade|price tied to fewer|summer days|bigger shoe sizes|sleep and reaction|hours of sleep|seedling|population|proofreading|reporter|birth month|heights and arm spans|pond|ages of 50|resting pulse|64-78|70-90|stock price|cups did sales|explanatory variable on the vertical|centimeters did|NOT join|price and number sold|stays honest|which rewrite|description of form|6 clubs|direction of the association|grow fastest)/i,
+  guide: 'That one is from your practice, so here are my questions instead of the answer. Which variable is the explanatory one, and which axis does it go on? Do the points rise, fall, or scatter? Is a third factor possible? Try it, then press Check.',
+  notes: [
+    { k: ['bivariate','two variables','two numbers'], a: 'Bivariate data means two variables recorded for each individual, like hours studied and quiz score. With two variables we ask how they are related.' },
+    { k: ['explanatory','response','axis','horizontal','vertical'], w: 1.4, a: 'The explanatory variable is the one we suspect helps explain the other. It goes on the horizontal axis, and the response goes on the vertical axis, always. Calling a variable explanatory describes how we ask the question. It does not claim cause.' },
+    { k: ['scatter plot','scatter','scatterplot'], w: 1.3, a: 'A scatter plot draws one point per individual: position across is the explanatory value, height up is the response. Describe it with four words in order: direction, form, strength, unusual points.' },
+    { k: ['direction','positive','negative'], a: 'Direction: points that rise from left to right show a positive association, points that fall show a negative association, and points with no clear tilt show no association.' },
+    { k: ['form','linear','straight','curve'], a: 'Form is the shape the points follow: a straight line, a curve, or no shape.' },
+    { k: ['strength','strong','weak'], a: 'Strength is how tightly the points cling to the form: closely is strong, loosely is weak.' },
+    { k: ['outlier','unusual','cluster','clusters'], a: 'An outlier is a point far from the pattern. Also look for clusters of points.' },
+    { k: ['causation','cause','causes','associated','association'], w: 1.4, a: 'A pattern shows association, not cause. A third factor could be behind both variables, like hot weather lifting ice-cream sales and pool visits. Say "is associated with," not "causes," unless the data came from a carefully designed experiment.' },
+    { k: ['third factor','lurking','confounding'], a: 'A third factor is something other than the two variables that could explain the pattern, such as hot weather behind both ice-cream sales and pool visits.' },
+    { k: ['line graph','time','over time','connect'], w: 1.3, a: 'A line graph connects points in time order to show change. Connect points only when order matters and in-between values make sense, and space the points by the true time gaps.' },
+    { k: ['steep','flat','flattens','rate'], a: 'The steeper the line, the faster the change. The tea cools fast at first and then flattens, which no single number would show.' },
+    { k: ['which display','choose','neither'], a: 'Two numerical variables measured on each individual: scatter plot. One quantity measured over time: line graph. One categorical variable: bar chart. One numerical variable: histogram or stem-and-leaf plot.' },
+    { k: ['desmos','calculator','average drop'], a: 'In Desmos, type (57-90)/10 to get the average change per minute, which is -3.3, and 78-90 for the change between two readings.' },
+    { k: ['ai','tool','language tool'], a: 'A language tool can describe a scatter plot only from the numbers you give it, and it may slip from "is associated with" to "causes." No AI tool is needed here.' }
+  ]
+};
+</script>
+
+<script>
+/* Algebra 1 integrated lesson · core engine (shell shared with the 9th ELA kit).
+   CFG (#page-config): { key, n, title, course, footer, pdfTag, teacher:{full,short} }
+   Page may define window.ASK = { scope, notes:[{k:[...], a:"..."}], practice:/regex/, quick:[...] } before this script. */
+var CFG = (function(){ try { return JSON.parse(document.getElementById('page-config').textContent); } catch(e){ return { key:'alg1-x', title:'' }; } })();
+var TEACHER = CFG.teacher || { full: 'Dr. Oswaldo Usborne', short: 'Dr. Usborne' };
+var PREFIX = CFG.key + '-';
+var ASSETS = (function(){ var el = document.getElementById('page-assets'); try { return el ? JSON.parse(el.textContent) : {}; } catch(e){ return {}; } })();
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+var STORE = (function(){
+  var mem = {}, s = null;
+  try { var t = window.localStorage; t.setItem('__t', '1'); t.removeItem('__t'); s = t; } catch(e){ s = null; }
+  function rget(k){ try { return s ? s.getItem(k) : (k in mem ? mem[k] : null); } catch(e){ return null; } }
+  function rset(k, v){ try { if (s) s.setItem(k, v); else mem[k] = v; } catch(e){ mem[k] = v; } }
+  return { get: function(k){ return rget(PREFIX + k); }, set: function(k, v){ rset(PREFIX + k, v); }, rawGet: rget, rawSet: rset };
+})();
+function jget(k, d){ try { var v = STORE.get(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function jset(k, v){ STORE.set(k, JSON.stringify(v)); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- images from the asset pack ---------- */
+$$('[data-img]').forEach(function(el){
+  var a = (ASSETS.img || {})[el.dataset.img]; if (!a) return;
+  if (el.tagName === 'IMG') { el.src = a.src; if (!el.alt) el.alt = a.alt || ''; } else el.style.backgroundImage = 'url("' + a.src + '")';
+});
+
+/* ---------- tabs ---------- */
+var TABS = $$('.tab').map(function(b){ return b.dataset.tab; });
+function switchTab(id, noScroll){
+  if (TABS.indexOf(id) < 0) id = TABS[0];
+  $$('.tab').forEach(function(b){ var on = b.dataset.tab === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'tab-' + id); });
+  STORE.set('tab', id);
+  var seen = (STORE.get('seen') || '').split(',').filter(Boolean);
+  if (seen.indexOf(id) < 0) { seen.push(id); STORE.set('seen', seen.join(',')); }
+  $$('.tab').forEach(function(b){ b.classList.toggle('seen', seen.indexOf(b.dataset.tab) > -1 && b.dataset.tab !== id); });
+  /* the opened tab starts at its top: scrollIntoView also moves a Canvas page that frames the lesson (the frame is as tall
+     as the lesson, so window.scrollTo inside it does nothing there); the scroll margin keeps the sticky tab bar off the text */
+  if (!noScroll) {
+    var t = $('.tabs'), p = document.getElementById('tab-' + id);
+    if (p) { p.style.scrollMarginTop = (t ? t.offsetHeight : 0) + 'px'; p.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  document.dispatchEvent(new CustomEvent('tabchange', { detail: id }));
+  psetScore();
+}
+$$('.tab').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.tab); }); });
+$$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.go); }); });
+
+/* ---------- typed answers (words) ---------- */
+function words(s){ return (s.trim().match(/\S+/g) || []).length; }
+$$('textarea.jbox').forEach(function(el){
+  var v = STORE.get('j-' + el.id); if (v !== null) el.value = v;
+  var d = document.createElement('div'); d.className = 'wc'; el.parentNode.insertBefore(d, el.nextSibling);
+  function wc(){ var n = words(el.value), min = +(el.dataset.min || 0); d.textContent = n + (n === 1 ? ' word' : ' words') + (min ? ' · aim for ' + min + '+' : ''); d.classList.toggle('met', min > 0 && n >= min); }
+  wc(); el.addEventListener('input', function(){ STORE.set('j-' + el.id, el.value); wc(); });
+});
+$$('input.name').forEach(function(el){
+  var v = STORE.rawGet('alg1-name'); if (v) el.value = v;
+  el.addEventListener('input', function(){ STORE.rawSet('alg1-name', el.value); });
+});
+
+/* ---------- worked examples: one step at a time ---------- */
+$$('.ex').forEach(function(ex, xi){
+  var lis = $$('ol.steps > li', ex); if (!lis.length) return;
+  var key = 'ex-' + (ex.id || xi), n = +(STORE.get(key) || 0);
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost small more';
+  ex.appendChild(b);
+  function draw(){ lis.forEach(function(li, i){ li.classList.toggle('on', i < n); }); ex.classList.toggle('done', n >= lis.length); b.textContent = n ? 'Next step' : 'Show the first step'; }
+  b.addEventListener('click', function(){ n = Math.min(lis.length, n + 1); STORE.set(key, n); draw(); });
+  draw();
+});
+
+/* ---------- choices (data-ok="1" on the right option; data-fb on any option) ---------- */
+$$('.mcq').forEach(function(q){
+  var id = q.dataset.qid, fb = $('.fb', q), opts = $$('.opt', q);
+  if (!fb) { fb = document.createElement('div'); fb.className = 'fb'; q.appendChild(fb); }
+  function show(o, quiet){
+    var good = o.dataset.ok === '1';
+    if (good) { o.classList.add('yes'); q.classList.add('done'); }
+    else { o.classList.add('no'); if (!quiet) { o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); } }
+    fb.innerHTML = o.dataset.fb || (good ? 'Right.' : 'Not this one. Look again.'); fb.className = 'fb show ' + (good ? 'good' : 'try');
+  }
+  opts.forEach(function(o, i){
+    o.type = 'button';
+    o.addEventListener('click', function(){
+      if (q.classList.contains('done')) return;
+      show(o);
+      var r = jget('c-' + id, { tried: [] }); if (r.tried.indexOf(i) < 0) r.tried.push(i);
+      r.ok = o.dataset.ok === '1'; if (r.first === undefined) r.first = r.ok; r.v = o.textContent.trim(); jset('c-' + id, r); psetScore();
+    });
+  });
+  jget('c-' + id, { tried: [] }).tried.forEach(function(i){ if (opts[i]) show(opts[i], true); });
+});
+
+/* ---------- typed math: checked by value at random points, then for simplified form ---------- */
+var MATH = (function(){
+  var SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+  function norm(s){
+    s = String(s).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/÷/g, '/').replace(/\s+/g, '');
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function(m){ return '^' + m.split('').map(function(c){ return SUP[c]; }).join(''); });
+    s = s.replace(/\^\((-?\d+)\)/g, '^$1');
+    return s;
+  }
+  function tokens(s){
+    var t = [], m, re = /\d+\.?\d*|\.\d+|[a-z]|[-+*/^()]/g, used = 0;
+    while ((m = re.exec(s))) { if (m.index !== used) return null; t.push(m[0]); used = re.lastIndex; }
+    return used === s.length ? t : null;
+  }
+  function parse(src){
+    var t = tokens(norm(src)); if (!t || !t.length) return null;
+    var p = 0, err = null;
+    function peek(){ return t[p]; }
+    function isNum(x){ return x !== undefined && /^[\d.]/.test(x); }
+    function isVar(x){ return x !== undefined && /^[a-z]$/.test(x); }
+    function expr(){
+      var f = term();
+      while (peek() === '+' || peek() === '-') { var op = t[p++], g = term(); f = (function(a, b, o){ return o === '+' ? function(e){ return a(e) + b(e); } : function(e){ return a(e) - b(e); }; })(f, g, op); }
+      return f;
+    }
+    function term(){
+      var f = unary();
+      for (;;) {
+        var x = peek();
+        if (x === '*' || x === '/') { p++; var g = unary(); f = (function(a, b, o){ return o === '*' ? function(e){ return a(e) * b(e); } : function(e){ return a(e) / b(e); }; })(f, g, x); }
+        else if (isVar(x) || x === '(') { var h = power(); f = (function(a, b){ return function(e){ return a(e) * b(e); }; })(f, h); }
+        else if (isNum(x)) { err = 'digits'; p++; }
+        else break;
+      }
+      return f;
+    }
+    function unary(){
+      if (peek() === '-') { p++; var f = unary(); return function(e){ return -f(e); }; }
+      if (peek() === '+') { p++; return unary(); }
+      return power();
+    }
+    function power(){
+      var b = atom();
+      if (peek() === '^') { p++; var x = unary(); return function(e){ return Math.pow(b(e), x(e)); }; }
+      return b;
+    }
+    function atom(){
+      var x = t[p++];
+      if (isNum(x)) { var v = parseFloat(x); return function(){ return v; }; }
+      if (isVar(x)) return function(e){ return e[x]; };
+      if (x === '(') { var f = expr(); if (t[p++] !== ')') err = 'paren'; return f; }
+      err = 'syntax'; return function(){ return NaN; };
+    }
+    var f;
+    try { f = expr(); } catch(e){ return null; }
+    if (p !== t.length || err) return { err: err || 'syntax' };
+    return { f: f };
+  }
+  var PTS = [[1.37, 2.11, 0.73], [2.59, 0.81, 1.93], [0.67, 1.71, 2.37], [3.13, 1.29, 0.59]];
+  function same(a, b, vars){
+    var A = parse(a), B = parse(b); if (!A || !B || !A.f || !B.f) return false;
+    for (var k = 0; k < PTS.length; k++) {
+      var e = {}; 'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function(c, i){ e[c] = PTS[k][i % 3] + i * 0.013; });
+      (vars || '').split('').forEach(function(c, i){ e[c] = PTS[k][i % 3]; });
+      var x = A.f(e), y = B.f(e);
+      if (!isFinite(x) || !isFinite(y) || Math.abs(x - y) > 1e-7 * Math.max(1, Math.abs(y))) return false;
+    }
+    return true;
+  }
+  /* top-level terms; each must be one coefficient and each variable at most once; parentheses only in a denominator */
+  function terms(s){
+    s = norm(s); var out = [], depth = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c === '(') depth++; if (c === ')') depth--;
+      if ((c === '+' || c === '-') && depth === 0 && i > 0 && !/[\^*/(]/.test(s[i - 1])) { out.push(cur); cur = c === '-' ? '-' : ''; }
+      else cur += c;
+    }
+    out.push(cur); return out.filter(function(x){ return x !== '' && x !== '-'; });
+  }
+  function simple(s){
+    var T = terms(s);
+    for (var i = 0; i < T.length; i++) {
+      var t = T[i].replace(/^-/, '').replace(/\^\((-?\d+)\/(\d+)\)/g, function(m0, a, b){
+        a = Math.abs(+a); b = +b; var g = a, h = b; while (h) { var r = g % h; g = h; h = r; }
+        return (g === 1 && b !== 1) ? '^1' : '^(unreduced'; }), num = t.split('/')[0], den = t.split('/').slice(1).join('/');
+      if (/[()]/.test(num)) return false;
+      var core = num.replace(/\^-?\d+(\.\d+)?/g, '').replace(/\*/g, '');
+      var nums = core.match(/\d+\.?\d*|\.\d+/g) || [];
+      if (nums.length > 1 || (nums.length === 1 && core.indexOf(nums[0]) !== 0)) return false;
+      var letters = core.replace(/[\d.]/g, '').split('');
+      if (letters.some(function(c, k){ return letters.indexOf(c) !== k; })) return false;
+    }
+    return true;
+  }
+  function pretty(s){
+    var n = norm(s); if (!n) return '';
+    var h = esc(n).replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?\d+(?:\.\d+)?)/g, '<sup>$1</sup>').replace(/([a-z])/g, '<i>$1</i>').replace(/\*/g, '·').replace(/-/g, ' − ').replace(/\+/g, ' + ').replace(/^ − /, '−').replace(/\( − /g, '(−').replace(/<sup> − /g, '<sup>−');
+    return '<span class="m">' + h + '</span>';
+  }
+  return { parse: parse, same: same, terms: terms, simple: simple, pretty: pretty, norm: norm };
+})();
+
+$$('.mq').forEach(function(q){
+  var id = q.dataset.qid, ans = q.dataset.ans, vars = q.dataset.vars || 'x', form = q.dataset.form || 'simp';
+  var miss = []; try { miss = JSON.parse(q.dataset.miss || '[]'); } catch(e){}
+  if (!$('.mq-row', q)) q.insertAdjacentHTML('beforeend', '<div class="mq-row"><input class="mq-in" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="' + esc(q.dataset.ph || 'type your answer') + '"><button class="btn small" type="button">Check</button></div><div class="mq-prev" aria-live="polite"></div><div class="fb"></div>');
+  var inp = $('.mq-in', q), go = $('.mq-row button', q), prev = $('.mq-prev', q), fb = $('.fb', q);
+  var r = jget('m-' + id, null);
+  function say(ok, msg){ fb.innerHTML = msg; fb.className = 'fb show ' + (ok ? 'good' : 'try'); }
+  function preview(){ var v = inp.value.trim(); prev.innerHTML = v ? 'Reads as: ' + MATH.pretty(v) : ''; }
+  function check(quiet){
+    var v = inp.value.trim(); if (!v) { inp.focus(); return; }
+    var P = MATH.parse(v);
+    if (!P) { say(false, 'I can&rsquo;t read that yet. Use <code>^</code> for powers, like <code>x^2</code>.'); return; }
+    if (P.err === 'digits') { say(false, 'A number right after a letter is ambiguous. Write powers with <code>^</code>: <code>x^2</code>, not <code>x2</code>.'); return; }
+    if (P.err) { say(false, 'Check your parentheses and signs; I can&rsquo;t read that yet.'); return; }
+    var eq = MATH.same(v, ans, vars), ok = eq && (form !== 'simp' || (MATH.simple(v) && MATH.terms(v).length === MATH.terms(ans).length));
+    var msg;
+    if (ok) msg = q.dataset.fb || 'Right.';
+    else if (eq) msg = 'That&rsquo;s equal in value, but not simplified yet. Combine like terms and clear the parentheses.';
+    else {
+      msg = q.dataset.hint || 'Not equal yet. Check each like term: its sign, then its coefficient.';
+      for (var i = 0; i < miss.length; i++) if (MATH.same(v, miss[i][0], vars)) { msg = miss[i][1]; break; }
+    }
+    say(ok, msg);
+    if (quiet) return;
+    var rec = jget('m-' + id, { tries: 0 }); rec.tries++; rec.v = v; rec.ok = ok; if (rec.first === undefined) rec.first = ok;
+    jset('m-' + id, rec);
+    if (ok) { q.classList.add('done'); } else { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); }
+    psetScore();
+  }
+  inp.addEventListener('input', preview);
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); check(); } });
+  go.addEventListener('click', function(){ check(); });
+  if (r && r.v) { inp.value = r.v; preview(); check(true); if (r.ok) q.classList.add('done'); }
+});
+
+/* ---------- place: tap a card, then tap its bin ---------- */
+$$('.place').forEach(function(g){
+  var id = g.id, fb = $('.place-fb', g), tally = $('.tally', g), chips = $$('.chip', g), sel = null;
+  function count(){ var n = $$('.chip.placed', g).length; if (tally) { tally.textContent = n + ' of ' + chips.length + ' placed'; tally.classList.toggle('done', n === chips.length); } }
+  function arm(on){ $$('.bin', g).forEach(function(b){ b.classList.toggle('armed', on); }); }
+  function put(c, b, quiet){ c.classList.remove('sel'); c.classList.add('placed'); c.tabIndex = -1; $('.drop', b).appendChild(c); if (!quiet && fb) fb.innerHTML = '<div class="fb show good">' + (c.dataset.fb || 'Right.') + '</div>'; }
+  chips.forEach(function(c){
+    c.type = 'button';
+    c.addEventListener('click', function(){
+      if (c.classList.contains('placed')) return;
+      if (sel === c) { c.classList.remove('sel'); sel = null; arm(false); return; }
+      if (sel) sel.classList.remove('sel'); sel = c; c.classList.add('sel'); arm(true);
+    });
+  });
+  $$('.bin', g).forEach(function(b){
+    b.addEventListener('click', function(){
+      if (!sel) return; var c = sel; sel = null; arm(false);
+      if (c.dataset.ans === b.dataset.bin) { put(c, b); var d = (STORE.get('p-' + id) || '').split(',').filter(Boolean); d.push(c.dataset.k); STORE.set('p-' + id, d.join(',')); }
+      else { c.classList.remove('sel', 'shake'); void c.offsetWidth; c.classList.add('shake'); if (fb) fb.innerHTML = '<div class="fb show try">' + (c.dataset.miss || 'Not there. Look again.') + '</div>'; }
+      count();
+    });
+  });
+  (STORE.get('p-' + id) || '').split(',').filter(Boolean).forEach(function(k){ var c = $('.chip[data-k="' + k + '"]', g); if (c) { var b = $('.bin[data-bin="' + c.dataset.ans + '"]', g); if (b) put(c, b, true); } });
+  count();
+});
+
+/* ---------- checklists ---------- */
+$$('.checks li').forEach(function(li){
+  li.insertAdjacentHTML('afterbegin', '<span class="bx" aria-hidden="true"></span>');
+  li.setAttribute('role', 'checkbox'); li.tabIndex = 0;
+  function set(on){ li.classList.toggle('on', on); li.setAttribute('aria-checked', on ? 'true' : 'false'); $('.bx', li).textContent = on ? '✓' : ''; }
+  set(STORE.get('ck-' + li.dataset.ck) === '1');
+  function tog(){ var on = !li.classList.contains('on'); set(on); STORE.set('ck-' + li.dataset.ck, on ? '1' : '0'); }
+  li.addEventListener('click', tog);
+  li.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tog(); } });
+});
+
+/* ---------- problem set score ---------- */
+function itemRec(el){ return el.classList.contains('mq') ? jget('m-' + el.dataset.qid, null) : jget('c-' + el.dataset.qid, null); }
+function psetItems(){ return $$('.pset .mq, .pset .mcq'); }
+function psetScore(){
+  var it = psetItems(), done = 0, first = 0;
+  it.forEach(function(el){ var r = itemRec(el); if (r && r.ok) done++; if (r && r.first) first++; });
+  $$('[data-score="done"]').forEach(function(b){ b.textContent = done + ' / ' + it.length; });
+  $$('[data-score="first"]').forEach(function(b){ b.textContent = first + ' / ' + it.length; });
+}
+
+/* ---------- PDF (print window: no library needed) ---------- */
+function studentFile(){
+  var nm = (STORE.rawGet('alg1-name') || '').trim().split(/\s+/).filter(Boolean);
+  var who = nm.length >= 2 ? nm[nm.length - 1] + '_' + nm.slice(0, -1).join('') : (nm[0] || 'LastName_FirstName');
+  return who + '_' + (CFG.pdfTag || 'Alg1');
+}
+function stemText(el){ var s = $('.stem', el); if (!s) return ''; var c = s.cloneNode(true); $$('.qn', c).forEach(function(x){ x.remove(); }); return c.innerHTML.trim(); }
+function pdfHtml(){
+  var h = '<h2>Problem set</h2><table class="ps"><tr><th>#</th><th>Problem</th><th>My answer</th><th>Result</th></tr>';
+  psetItems().forEach(function(el, i){
+    var r = itemRec(el), a = !r || !r.v ? '<span class="missing">(not answered)</span>' : (el.classList.contains('mq') ? MATH.pretty(r.v) : esc(r.v));
+    var res = !r ? '' : r.ok ? (r.first ? '✓ first try' : '✓ after ' + ((r.tries || (r.tried || []).length) - 1) + ' more') : '✗ not yet';
+    h += '<tr><td>' + (i + 1) + '</td><td>' + stemText(el) + '</td><td>' + a + '</td><td>' + res + '</td></tr>';
+  });
+  h += '</table>';
+  var js = $$('textarea.jbox');
+  if (js.length) {
+    h += '<h2>Written answers</h2>';
+    js.forEach(function(el){ var v = (STORE.get('j-' + el.id) || '').trim(); h += '<div class="q">' + esc(el.dataset.label || el.id) + '</div>' + (v ? '<div class="a">' + esc(v) + '</div>' : '<div class="a missing">(no answer saved)</div>'); });
+  }
+  var ck = $$('.pset .checks li');
+  if (ck.length) { h += '<h2>Checklist</h2>'; ck.forEach(function(li){ h += '<div class="a">' + (li.classList.contains('on') ? '☑ ' : '☐ ') + esc(li.textContent.replace(/^✓/, '').trim()) + '</div>'; }); }
+  return h;
+}
+function openPrint(){
+  psetScore();
+  var nm = (STORE.rawGet('alg1-name') || '').trim(), file = studentFile();
+  var done = ($('[data-score="done"]') || {}).textContent || '', first = ($('[data-score="first"]') || {}).textContent || '';
+  var css = 'body{font:14.5px/1.55 Georgia,serif;color:#0E1C42;max-width:760px;margin:0 auto;padding:28px 36px}' +
+    'h1{font:700 22px/1.2 Arial,sans-serif;margin:0 0 4px}.sub{font:12.5px/1.4 Arial,sans-serif;color:#65707C;margin-bottom:6px}' +
+    '.sc{font:700 12.5px/1.4 Arial,sans-serif;margin:0 0 18px}h2{font:700 11px/1.3 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C43D27;margin:22px 0 6px;padding-top:10px;border-top:2px solid #0E1C42}' +
+    'table.ps{border-collapse:collapse;width:100%;font-size:13.5px}table.ps th{font:700 10.5px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:#65707C;border-bottom:1px solid #C3CED9;padding:4px 8px 4px 0}' +
+    'table.ps td{vertical-align:top;border-bottom:1px solid #E2EAF3;padding:6px 8px 6px 0}table.ps td:last-child{white-space:nowrap;font:12px Arial,sans-serif}' +
+    '.q{font:700 13px/1.45 Arial,sans-serif;margin-top:10px}.a{white-space:pre-wrap;margin:3px 0 0}.missing{color:#C43D27;font-style:italic}.m{white-space:nowrap}sup{font-size:.7em}.fr{display:inline-block;text-align:center;vertical-align:middle}.fr>span{display:block}.fr>span:first-child{border-bottom:1px solid}';
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(file) + '<\/title>\x3cstyle>' + css + '<\/style><\/head><body><h1>' + esc(CFG.title) + '<\/h1><div class="sub">' + (nm ? esc(nm) + ' · ' : '') + esc(CFG.footer || '') + '<\/div><div class="sc">Solved: ' + esc(done) + ' · First try: ' + esc(first) + '<\/div>' + pdfHtml() + '<\/body><\/html>';
+  var win = window.open('', '_blank');
+  if (!win) { $$('.print-note').forEach(function(n){ n.textContent = 'The PDF window was blocked. Allow pop-ups for this page and try again.'; n.classList.add('show'); }); return; }
+  win.document.write(html); win.document.close();
+  setTimeout(function(){ win.focus(); win.print(); }, 400);
+}
+$$('[data-pdf]').forEach(function(b){ b.addEventListener('click', openPrint); });
+
+/* ---------- tools: calculator + Ask Dr. Usborne (two buttons in the tab bar, drawers on the right) ---------- */
+(function(){
+  var bar = $('.tabs .wrap'); if (!bar) return;
+  var face = ASSETS.img && ASSETS.img.usb ? ASSETS.img.usb.src : '';
+  if (document.getElementById('obj-calc')) {
+    /* desk objects on the right edge: a calculator and an "Ask Dr. Usborne" sticky note */
+    document.body.insertAdjacentHTML('beforeend', '<div class="rail" aria-label="Tools">' +
+      '<button type="button" id="tCalc" class="obj-calc" aria-controls="calcDrawer" aria-label="Open the calculator" title="Calculator"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#obj-calc"/></svg></button>' +
+      '<button type="button" id="tAsk" class="obj-note" aria-controls="askDrawer" aria-label="Ask ' + esc(TEACHER.full) + '"><span class="pin" aria-hidden="true"></span><span class="k">Questions?</span><span class="h">Ask ' + esc(TEACHER.short) + '</span>' +
+      '<img class="face" src="' + face + '" alt="">' +
+      '<svg class="plane" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20c6-2 9-6 13-6" fill="none" stroke="#0E1C42" stroke-width="1.2" stroke-dasharray="2 2.5"/><path d="M15 12 38 3l-8 18-5-6z" fill="#fff" stroke="#0E1C42" stroke-width="1.4" stroke-linejoin="round"/><path d="M38 3 25 15l-2 6" fill="none" stroke="#0E1C42" stroke-width="1.2"/></svg></button></div>');
+  } else {
+  bar.insertAdjacentHTML('beforeend', '<div class="tools"><button class="tool" id="tCalc" type="button" aria-controls="calcDrawer" aria-label="Calculator" title="Calculator"><span class="ic" aria-hidden="true">+−</span><span class="tx">Calculator</span></button>' +
+    '<button class="tool" id="tAsk" type="button" aria-controls="askDrawer" aria-label="Ask ' + esc(TEACHER.short) + '" title="Ask ' + esc(TEACHER.short) + '"><img class="ic" src="' + face + '" alt=""><span class="tx">Ask ' + esc(TEACHER.short) + '</span></button></div>');
+  }
+  var A = window.ASK || {};
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="drawer" id="calcDrawer" role="dialog" aria-label="Calculator"><div class="dr-head"><div><small>Tool</small><b>Scientific calculator</b></div><button class="dr-x" type="button" aria-label="Close">&times;</button></div>' +
+    '<iframe class="calc-frame" id="calcFrame" title="Desmos Scientific Calculator" loading="lazy"></iframe><div class="dr-foot"><span>Desmos Scientific Calculator</span><a href="https://www.desmos.com/scientific" target="_blank" rel="noopener">open in a new tab ↗</a></div></div>' +
+    '<div class="drawer" id="askDrawer" role="dialog" aria-label="Ask ' + esc(TEACHER.full) + '"><div class="dr-head"><img src="' + face + '" alt=""><div><small>Questions</small><b>Ask ' + esc(TEACHER.full) + '</b></div><button class="dr-x" type="button" aria-label="Close">&times;</button></div>' +
+    '<div class="letters" id="letters"><div class="empty">Ask about ' + esc(A.scope || 'this lesson') + '. He answers from his notes on this page.<div class="quick">' + (A.quick || []).map(function(q){ return '<button type="button">' + esc(q) + '</button>'; }).join('') + '</div></div></div>' +
+    '<div class="compose"><textarea id="askQ" maxlength="300" aria-label="Your question" placeholder="Type a question"></textarea><div class="row"><span class="pg-note">An AI-generated character. Replies come from prepared notes.</span><button class="btn small" id="askSend" type="button">Send</button></div></div></div>');
+  var map = { calc: ['#tCalc', '#calcDrawer'], ask: ['#tAsk', '#askDrawer'] };
+  function open(name){
+    Object.keys(map).forEach(function(k){ var on = k === name; $(map[k][1]).classList.toggle('open', on); $(map[k][0]).classList.toggle('on', on); $(map[k][0]).setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    if (name === 'calc') { var f = $('#calcFrame'); if (!f.getAttribute('src')) f.src = 'https://www.desmos.com/scientific'; }
+    if (name === 'ask') setTimeout(function(){ $('#askQ').focus(); }, 350);
+  }
+  Object.keys(map).forEach(function(k){
+    $(map[k][0]).addEventListener('click', function(){ $(map[k][1]).classList.contains('open') ? open(null) : open(k); });
+    $('.dr-x', $(map[k][1])).addEventListener('click', function(){ open(null); });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') open(null); });
+  $$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ open(b.dataset.open); }); });
+
+  var BASE = [
+    { k: ['hello','hi','hey','who are you','your name'], w: 1, a: 'Hello! I teach algebra. Ask me about anything on this page, and I will answer from my notes.' },
+    { k: ['pdf','download','submit','turn in','hand in','save'], a: 'Finish the problem set, then press "Download my work (PDF)". It lists each answer and whether you had it on the first try. Your teacher will tell you where to hand it in.' },
+    { k: ['type','typing','exponent','power','squared','cubed','caret','^'], a: 'Type powers with the caret: x^2 for x squared, x^3 for x cubed. Under the box, "Reads as" shows how I read what you typed, so check it before you press Check.' },
+    { k: ['calculator','desmos'], a: 'The Calculator button in the bar at the top opens a scientific calculator. It helps with the arithmetic on coefficients; the algebra is still yours.' }
+  ];
+  var NOTES = BASE.concat(A.notes || []);
+  function answer(q){
+    var t = ' ' + q.toLowerCase().replace(/[^a-z0-9^',= ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    if (A.practice && A.practice.test(q)) return A.guide || 'That one is from your practice, so I will give you my questions instead of the answer. Which terms are like terms? What happens to the sign of each one? Try it, then press Check.';
+    var best = null, bs = 0;
+    NOTES.forEach(function(n){
+      var s = 0;
+      n.k.forEach(function(key){ var re = new RegExp('(^|[^a-z])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+') + '(s|es|ed|ing)?([^a-z]|$)'); if (re.test(t)) s += key.indexOf(' ') > 0 ? 3 : 2; });
+      s *= (n.w || 1.5); if (s > bs) { bs = s; best = n; }
+    });
+    if (!best || bs < 2) return 'Good question, but my notes only cover ' + (A.scope || 'this lesson') + '. Bring that one to your teacher.';
+    return best.a;
+  }
+  var list = $('#letters'), ta = $('#askQ'), send = $('#askSend'), LOG = jget('ask', []);
+  function letter(cls, who, text){ var e = $('.empty', list); if (e) e.remove(); var d = document.createElement('div'); d.className = 'letter ' + cls; d.innerHTML = '<div class="who">' + esc(who) + '</div>' + esc(text); list.appendChild(d); list.scrollTop = list.scrollHeight; }
+  LOG.forEach(function(m){ letter('mine', 'You', m.q); letter('his', TEACHER.short, m.a); });
+  function ask(q){
+    q = q.trim(); if (!q) { ta.focus(); return; }
+    letter('mine', 'You', q); ta.value = '';
+    var a = answer(q); setTimeout(function(){ letter('his', TEACHER.short, a); }, 350);
+    LOG.push({ q: q, a: a }); if (LOG.length > 20) LOG.shift(); jset('ask', LOG);
+  }
+  send.addEventListener('click', function(){ ask(ta.value); });
+  ta.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(ta.value); } });
+  $$('.quick button', list).forEach(function(b){ b.addEventListener('click', function(){ ask(b.textContent); }); });
+})();
+
+/* ---------- boot ---------- */
+switchTab(STORE.get('tab') || TABS[0], true);
+psetScore();
+
+</script>
+<script>
+/* Dr. Usborne mini-lessons: a short talk that moves a visual step by step (same engine as the 9th ELA teacher card).
+   <div class="vo" data-clip="v_parts"> … <div class="vo-stage"> [data-step="n"] elements … </div> … a JSON block (.vo-script) holding {"steps":[…]}
+   With audio (ASSETS[clip] = {audio, words:[[s,e,t],…]}) steps follow his words; without it, Play steps through on a reading-pace timer.
+   Each new step fires document event "vo-step" {detail:{card, clip, i}} so a page can animate beyond fade-ins. */
+(function(){
+  $$('.vo').forEach(function(card){
+    var sc; try { sc = JSON.parse(card.querySelector('.vo-script').textContent); } catch(e){ return; }
+    var steps = sc.steps, clip = ASSETS[card.dataset.clip] || {}, audio = null, timer = null, cur = -1, playing = false, t0 = 0, elapsed = 0;
+    var cap = card.querySelector('.vo-cap'), btn = card.querySelector('.vo-play'), fill = card.querySelector('.vo-fill'), dots = card.querySelector('.vo-dots'), stage = card.querySelector('.vo-stage');
+    var face = card.querySelector('.vo-face'); if (face && ASSETS.img && ASSETS.img.usb) { face.src = ASSETS.img.usb.src; face.alt = ''; }
+    var nm = card.querySelector('.vo-name'); if (nm && !nm.textContent.trim()) nm.textContent = TEACHER.short;
+    var wc = steps.map(function(s){ return (s.match(/\S+/g) || []).length; });
+    var bounds = [], acc = 0;
+    if (clip.audio && clip.words && clip.words.length) {
+      audio = new Audio(clip.audio); audio.preload = 'none';
+      steps.forEach(function(s, i){ var w = clip.words[Math.min(acc, clip.words.length - 1)]; bounds.push(w ? w[0] : 0); acc += wc[i]; });
+    } else {
+      steps.forEach(function(s, i){ bounds.push(acc); acc += Math.max(2.4, wc[i] / 2.6); });
+    }
+    var total = audio ? (clip.words[clip.words.length - 1][1] + .4) : acc;
+    var sEl = card.querySelector('.vo-time'); if (sEl) sEl.textContent = fmt(total);
+    dots.innerHTML = steps.map(function(s, i){ return '<button type="button" aria-label="Step ' + (i + 1) + '" data-i="' + i + '"></button>'; }).join('');
+    var tr = card.querySelector('.vo-trans'); if (tr) tr.innerHTML = steps.map(function(s){ return '<p>' + esc(s) + '</p>'; }).join('');
+
+    function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function show(i){
+      if (i === cur) return; cur = i;
+      stage.querySelectorAll('[data-step]').forEach(function(el){
+        var ks = String(el.dataset.step).split(/[ ,]+/).map(Number), k = ks[0];
+        el.classList.toggle('on', k <= i); el.classList.toggle('now', ks.indexOf(i) > -1);
+      });
+      cap.textContent = i >= 0 ? steps[i] : '';
+      cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+      dots.querySelectorAll('button').forEach(function(d, k){ d.classList.toggle('on', k <= i); });
+      card.classList.toggle('started', i >= 0);
+      document.dispatchEvent(new CustomEvent('vo-step', { detail: { card: card, clip: card.dataset.clip, i: i } }));
+    }
+    function at(t){ var i = -1; bounds.forEach(function(b, k){ if (t >= b - .05) i = k; }); return i; }
+    function tick(){
+      var t = audio ? audio.currentTime : elapsed + (performance.now() - t0) / 1000;
+      show(at(t)); fill.style.width = Math.min(100, t / total * 100) + '%';
+      if (t >= total) { finish(); return; }
+      if (playing) timer = requestAnimationFrame(tick);
+    }
+    function play(){
+      if (card.classList.contains('finished')) reset();
+      playing = true; card.classList.add('playing'); btn.innerHTML = '&#10074;&#10074; Pause';
+      document.dispatchEvent(new CustomEvent('vo-play', { detail: card }));
+      if (audio) { audio.play().catch(function(){}); } else t0 = performance.now();
+      tick();
+    }
+    function pause(){
+      playing = false; card.classList.remove('playing'); btn.innerHTML = '&#9654; Resume';
+      if (audio) audio.pause(); else elapsed += (performance.now() - t0) / 1000;
+      cancelAnimationFrame(timer);
+    }
+    function finish(){
+      playing = false; card.classList.remove('playing'); cancelAnimationFrame(timer);
+      show(steps.length - 1); fill.style.width = '100%'; btn.innerHTML = '&#8635; Replay'; card.classList.add('finished');
+      STORE.set('vo-' + card.dataset.clip, '1');
+    }
+    function reset(){ elapsed = 0; if (audio) audio.currentTime = 0; cur = -2; show(-1); fill.style.width = '0'; card.classList.remove('finished'); }
+    function jump(i){
+      var t = bounds[i]; if (audio) audio.currentTime = t; else { elapsed = t; t0 = performance.now(); }
+      card.classList.remove('finished'); show(i); fill.style.width = (t / total * 100) + '%';
+      if (!playing) { btn.innerHTML = '&#9654; Resume'; }
+    }
+    btn.addEventListener('click', function(){ playing ? pause() : play(); });
+    dots.addEventListener('click', function(e){ var d = e.target.closest('button'); if (d) jump(+d.dataset.i); });
+    var tb = card.querySelector('.vo-tbtn'); if (tb) tb.addEventListener('click', function(){ var o = card.classList.toggle('show-trans'); tb.setAttribute('aria-expanded', o ? 'true' : 'false'); tb.textContent = o ? 'Hide transcript' : 'Transcript'; });
+    if (audio) audio.addEventListener('ended', finish);
+    document.addEventListener('vo-play', function(e){ if (e.detail !== card && playing) pause(); });
+    document.addEventListener('tabchange', function(){ if (playing) pause(); });
+    document.addEventListener('ra-play', function(){ if (playing) pause(); });   /* the whole-lesson reader starts: one voice at a time */
+    if (STORE.get('vo-' + card.dataset.clip) === '1') { show(steps.length - 1); fill.style.width = '100%'; btn.innerHTML = '&#8635; Replay'; card.classList.add('finished'); }
+    else show(-1);
+  });
+})();
+
+</script>
+<script>
+/* Whole-lesson read-aloud (#optima-read-aloud) for the HS math kit (kitA1), 2026-12-03. Port of the ELA kit E reader:
+   the Optima read-aloud snippet's speech (Web Speech, one sentence at a time, Listen / Pause / Resume / Stop, three speeds),
+   taught the tabbed page. Runs after core.js, vo.js and walk.js (uses CFG, TEACHER, TABS, switchTab and the tabchange event).
+
+   "The whole lesson": the header (kicker, title, focus question, objectives, figure caption), then every tab in tab order:
+   the tab's name, then its own text from top to bottom (readings, directions, questions with their choices, glossary).
+   The tab being read opens as the reading reaches it, and the sentence being read is tinted.
+   Never read: anything the page is not showing (feedback not yet revealed, closed hints), attributes, control buttons
+   (tabs, Next, Check, PDF), the side drawers (calculator, Ask), the Problem Set status row, pictures and charts (SVG),
+   embedded interactives, and the walk's view. A teacher card is announced in one line (it has its own voice and Play
+   button); a walk is announced in one line. Starting the reader pauses a playing teacher card, and a teacher card that
+   starts playing pauses the reader, so two voices never overlap. */
+(function readAloud(){
+  var root = document.getElementById('optima-read-aloud'); if (!root) return;
+  var playBtn = document.getElementById('ora-play'), stopBtn = document.getElementById('ora-stop');
+  var rateSel = document.getElementById('ora-rate'), statusEl = document.getElementById('ora-status');
+  var SS = window.speechSynthesis;
+  if (!SS || !('SpeechSynthesisUtterance' in window)) {
+    playBtn.disabled = true; rateSel.disabled = true; statusEl.textContent = 'Read-aloud is not supported in this browser.'; return;
+  }
+  var WHO = (typeof TEACHER !== 'undefined' && TEACHER.short) || 'your teacher';
+
+  /* ---------- voices (as in the snippet) ---------- */
+  var voices = [];
+  function loadVoices(){ try { voices = SS.getVoices() || []; } catch(e){ voices = []; } }
+  loadVoices();
+  if (SS.addEventListener) SS.addEventListener('voiceschanged', loadVoices); else if ('onvoiceschanged' in SS) SS.onvoiceschanged = loadVoices;
+  function pickVoice(){
+    if (!voices.length) loadVoices();
+    var en = voices.filter(function(v){ return /^en/i.test(v.lang); });
+    return en.filter(function(v){ return /natural/i.test(v.name); })[0] || en.filter(function(v){ return /google us english/i.test(v.name); })[0] ||
+      en.filter(function(v){ return v.default; })[0] || en[0] || null;
+  }
+
+  /* ---------- what is read ---------- */
+  var SKIP = '#optima-read-aloud,.ra-top,[data-ra-skip],script,style,select,noscript,iframe,textarea,input,svg,canvas,[aria-hidden="true"],' +
+    '.tabs,.brand,.rail,.sec-h .num,.drawer,.pdfbar,.pset-top,.score,.mq-keys,.mq-prev,.print-note,.missing,.pg-note,.foot,' +
+    /* control buttons; other buttons are choices and are read as written */
+    '.btn,.tab,.next,[data-go]';
+  var BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,dt,dd,figcaption,summary,label,.opt,.cap,.kicker,div';
+  var SYMBOLS = /[\u{1F300}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{25A0}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu;
+  var ABBR = /(?:^|[\s(])(?:Mr|Mrs|Dr|St|vs|No|e\.g|i\.e|p|pp|[A-Z])\.$/;
+  var END = /[.!?]["”’')\]]*$/;
+
+  function shown(el){
+    var d = el.closest('details.objs'); if (d) el = d;   /* objectives: folded, but the lesson's own text */
+    if (!el.getClientRects().length) return false;
+    return getComputedStyle(el).visibility !== 'hidden';
+  }
+  function sentences(text){
+    var clean = text.replace(SYMBOLS, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?)”’])/g, '$1').trim(); if (!clean) return [];
+    var out = [], buf = '';
+    clean.split(' ').forEach(function(w){
+      buf += (buf ? ' ' : '') + w;
+      if (END.test(w) && !ABBR.test(buf)) { out.push(buf); buf = ''; }
+    });
+    if (buf) out.push(buf);
+    return out.filter(function(s){ return /[A-Za-z0-9]/.test(s); });
+  }
+  function cardLine(card){
+    var t = card.querySelector('.vo-title'), title = t ? t.textContent.replace(/\s+/g, ' ').trim() : '';
+    return 'Teacher card' + (title ? ': ' + title.replace(/[.!?]$/, '') : '') + '. Press Play on the card to hear ' + WHO + '.';
+  }
+  function collect(roots){
+    var items = [], cards = [], walked = false;
+    document.documentElement.classList.add('ra-measure');   /* closed tabs lay out for one synchronous moment, so hidden parts can be told apart */
+    try {
+      roots.forEach(function(r){
+        if (!r) return;
+        var tw = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, null, false), n;
+        while ((n = tw.nextNode())) {
+          if (!/\S/.test(n.nodeValue)) continue;
+          var el = n.parentElement; if (!el) continue;
+          var card = el.closest('.vo');
+          if (card) { if (cards.indexOf(card) < 0) { cards.push(card); items.push({ el: card, text: cardLine(card), line: true }); } continue; }
+          var walk = el.closest('.gw-walk');
+          if (walk) { if (!walked) { walked = true; items.push({ el: walk, text: 'Here the walk begins. It has its own controls: walk to each place and answer there.', line: true }); } continue; }
+          if (el.closest(SKIP)) continue;
+          if (!shown(el)) continue;
+          var block = el.closest(BLOCK) || r, last = items[items.length - 1];
+          if (last && last.el === block && !last.line) last.text += ' ' + n.nodeValue;
+          else items.push({ el: block, text: n.nodeValue });
+        }
+      });
+    } finally { document.documentElement.classList.remove('ra-measure'); }
+    var q = [];
+    items.forEach(function(it){ (it.line ? [it.text] : sentences(it.text)).forEach(function(s){ q.push({ el: it.el, text: s }); }); });
+    return q;
+  }
+  function tabBtn(id){ return document.querySelector('.tab[data-tab="' + id + '"]'); }
+  function tabTitle(id){ var b = tabBtn(id); if (!b) return id; var c = b.cloneNode(true); [].forEach.call(c.querySelectorAll('.n'), function(x){ x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+  function sectionItems(id){
+    if (!id) return collect([document.querySelector('.hero')]);
+    var k = TABS.indexOf(id), b = tabBtn(id);
+    return [{ el: b, text: 'Tab ' + (k + 1) + ', ' + tabTitle(id) + '.' }].concat(collect([document.getElementById('tab-' + id)]));
+  }
+
+  /* ---------- player ---------- */
+  var S = { playing: false, paused: false, items: [], i: 0, sec: 0, gen: 0, label: '' };
+  var SECS = [''].concat(typeof TABS !== 'undefined' ? TABS : []), AUTO = false, SELF = false, lit = null;
+  function setBtn(glyph, text, aria){ playBtn.querySelector('.ra-i').innerHTML = glyph; playBtn.querySelector('.ra-l').textContent = text; playBtn.setAttribute('aria-label', aria); }
+  function paint(){
+    if (!S.playing) setBtn('&#9654;&#xFE0E;', 'Listen', 'Listen to this lesson');
+    else if (S.paused) setBtn('&#9654;&#xFE0E;', 'Resume', 'Resume reading');
+    else setBtn('&#10074;&#10074;', 'Pause', 'Pause reading');
+    stopBtn.disabled = !S.playing;
+    root.classList.toggle('ra-on', S.playing && !S.paused);
+  }
+  function say(t){ statusEl.textContent = t; }
+  function light(el){
+    if (el === lit) return; unlight(); lit = el;
+    if (!el) return;
+    el.classList.add('ra-now');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e){}
+  }
+  function unlight(){ if (lit) lit.classList.remove('ra-now'); lit = null; }
+  function hush(){ S.gen++; try { SS.cancel(); } catch(e){} }
+  function finish(msg){ hush(); S.playing = false; S.paused = false; S.items = []; S.i = 0; unlight(); paint(); say(msg || ''); }
+  function enter(k){
+    S.sec = k; var id = SECS[k];
+    if (id) { var on = document.querySelector('.tab.on'); if (!on || on.dataset.tab !== id) { AUTO = true; try { switchTab(id, true); } finally { AUTO = false; } } }
+    S.items = sectionItems(id); S.i = 0; S.label = id ? tabTitle(id) : (CFG.title || 'This lesson');
+  }
+  function speakCur(){
+    if (!S.playing || S.paused) return;
+    while (S.i >= S.items.length) {
+      if (S.sec + 1 >= SECS.length) { finish('Finished reading this lesson.'); return; }
+      enter(S.sec + 1);
+    }
+    var it = S.items[S.i], my = ++S.gen, u = new SpeechSynthesisUtterance(it.text);
+    light(it.el);
+    u.rate = parseFloat(rateSel.value) || 1; var v = pickVoice(); if (v) u.voice = v;
+    u.onend = function(){ if (my !== S.gen) return; S.i++; speakCur(); };
+    u.onerror = function(e){ if (my !== S.gen || (e && (e.error === 'canceled' || e.error === 'interrupted'))) return; S.i++; speakCur(); };
+    say('Reading: ' + S.label);
+    SS.speak(u);
+  }
+  function quietOthers(){ SELF = true; try { document.dispatchEvent(new CustomEvent('ra-play')); } finally { SELF = false; } }
+  function start(){ finish(''); quietOthers(); S.playing = true; S.paused = false; enter(0); paint(); speakCur(); }
+  function pause(){ if (!S.playing || S.paused) return; hush(); S.paused = true; paint(); say('Paused: ' + S.label); }
+  function resume(){ if (!S.playing || !S.paused) return; quietOthers(); S.paused = false; paint(); speakCur(); }
+
+  playBtn.addEventListener('click', function(){ if (!S.playing) start(); else if (S.paused) resume(); else pause(); });
+  stopBtn.addEventListener('click', function(){ finish(''); });
+  /* a new speed restarts the sentence being read */
+  rateSel.addEventListener('change', function(){ if (S.playing && !S.paused) { hush(); setTimeout(speakCur, 60); } });
+  /* the student changes tab: the reading moves to the start of that tab */
+  document.addEventListener('tabchange', function(e){
+    if (AUTO || !S.playing) return;
+    var k = SECS.indexOf(e.detail); if (k < 0) return;
+    hush(); unlight(); enter(k);
+    if (S.paused) { paint(); say('Paused: ' + S.label); } else speakCur();
+  });
+  /* a teacher card starts: reading pauses so two voices never overlap */
+  document.addEventListener('vo-play', function(){ if (!SELF) pause(); });
+  window.addEventListener('pagehide', function(){ hush(); });
+  paint();
+  window.optimaReadAloud = { state: function(){ return { playing: S.playing, paused: S.paused, i: S.i, n: S.items.length, tab: SECS[S.sec] || '' }; }, collect: sectionItems };
+})();
+
+</script>
+<script>
+/*ws-pdf*/
+(function(){
+  if (typeof pdfHtml !== 'function') return;
+  var base = pdfHtml;
+  pdfHtml = function(){
+    var h = base(), rows = $$('.ex-try .mq, .ex-try .mcq');
+    if (!rows.length) return h;
+    var t = '<h2>Your turn: worked examples</h2><table class="ps"><tr><th>Example</th><th>Question</th><th>My answer</th><th>Result</th></tr>';
+    rows.forEach(function(el){
+      var r = itemRec(el), isq = el.classList.contains('mq');
+      var a = !r || !r.v ? '<span class="missing">(not answered)</span>' : (isq ? MATH.pretty(r.v) : esc(r.v));
+      var res = !r ? '' : r.ok ? '✓' : '✗ not yet';
+      var ex = el.closest('.ex'), lab = ex ? (($('.ex-h .label', ex) || {}).textContent || '') : '';
+      t += '<tr><td>' + esc(lab) + '</td><td>' + stemText(el) + '</td><td>' + a + '</td><td>' + res + '</td></tr>';
+    });
+    return h + t + '</table>';
+  };
+})();
+</script>
+
+</body>
+</html>
